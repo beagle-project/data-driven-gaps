@@ -2,9 +2,9 @@
 
 **Project:** beagle · **Run:** December 2026 · **Area:** the 47 countries downloaded from GBIF (clipped to 25°W–45°E, 34–72°N) · **Grid:** EEA reference grid, 10 and 50 km (EPSG:3035) · **Period:** 2000–2026 · **Data:** GBIF occurrences per country (downloaded September 2026)
 
-This analysis maps *how well* different parts of Europe have been surveyed. It covers 20 groups on land and in freshwater and 5 groups at sea. It identifies where the GBIF data are good enough to be trusted and where the gaps are. The method was developed in a Lepidoptera pilot study (`D:\beagle\analyses\gap_pilot_lepidoptera`). Here it is extended to all of Europe, more taxonomic groups and a marine track.
+This analysis maps *how well* different parts of Europe have been surveyed. It covers 20 groups on land and in freshwater and 5 groups at sea. It identifies where the GBIF data are good enough to be trusted and where the gaps are.
 
-This run is the English version of `D:\beagle\analyses\gap_full`. Data, code and parameters are the same, and all results are identical except for the random draws in the simulation (E). Section 7 explains the difference.
+**What is in this repository:** the code, the tables, figures and maps of the full run, and the run log. The working data in `data/`, `env/` and `gis/` are not included; each of those folders has a README that says what goes in it. The analysis (steps 1–4) is meant to be re-run from the output of a preparation step (step 0) that is not distributed yet (section 7).
 
 ---
 
@@ -47,7 +47,7 @@ Source: `tables/summary_by_country.csv` (country = "All"). Species counts come f
    - **Birds:** 88 % of cells are well surveyed in Denmark and 83 % in the Netherlands. The share falls to 11 % in Poland, 9 % in Italy and 2 % in Romania, Ukraine and Russia.
    - **Other groups:** Only a handful of western European countries have a substantial share of well-surveyed cells: NL, LU, CH, GB, BE and FR.
    - See the table below and `figures/fig1b_well_surveyed_by_country.png`.
-2. **The pilot's main findings hold for all of Europe and all groups.**
+2. **The validation checks support the benchmark metric (C) over completeness (B).**
    - **Atlas anchor (D):** The benchmark metric (C) is closely related to the butterfly atlases. Spearman rho is 0.91 overall and 0.87 in Poland. The relationship remains after controlling for the number of records (partial rho = 0.22). Completeness (B) is unrelated to the atlases (rho = 0.01).
    - **Simulation (E):** C drops sharply as data are removed, while B hardly changes. When only the 5 most frequent species are recorded, B is always 1.0, yet no cell is classed as well surveyed.
 3. **The "high" threshold (0.8) is too strict for species-rich, hard-to-record groups.** In the simulation with all data kept, only 6–17 % of reference cells are themselves "well surveyed" for fungi, spiders, beetles and insects. Low shares for these groups therefore partly reflect the threshold, not only missing data (section 6).
@@ -84,7 +84,7 @@ Source: `tables/summary_by_country.csv` (country = "All"). Species counts come f
 
 ## 2. Data and scope
 
-**Countries.** All 47 country files in `D:\beagle\gbif\europe_occurrences\processed\occurrences_clean`.
+**Countries.** All 47 GBIF country downloads (the cleaned per-country files in `OCC_DIR`, `config.py`).
 - Everything is clipped to 25°W–45°E and 34–72°N, so Russia and Türkiye are only included west of 45°E. Overseas territories are excluded.
 - A cell belongs to the country with the largest land area in it.
 - Data from all 47 countries are used, so cells on the borders between them get all their data.
@@ -115,7 +115,7 @@ Source: `tables/summary_by_country.csv` (country = "All"). Species counts come f
 | Seabirds (`seabirds`) | 10 seabird families (auks, petrels, gannets, cormorants, gulls, skuas, divers etc.) and the sea ducks | 3 |
 | Seaweeds and seagrasses (`seaweeds_seagrasses`) | Florideophyceae, Bangiophyceae, Phaeophyceae, Ulvophyceae, Zosteraceae, Posidoniaceae, Cymodoceaceae | 3 |
 
-**Habitat flags** come from `D:\beagle\gbif\taxon_traits\taxon_traits.parquet`.
+**Habitat flags** come from a species traits table (`TRAITS` in `config.py`).
 - The land groups exclude purely marine species.
 - The marine groups require the marine flag, with three exceptions that are defined taxonomically instead:
   - Marine mammals.
@@ -233,16 +233,20 @@ Source: `tables/summary_by_country.csv` (country = "All"). Species counts come f
 ## 5. Files
 
 ```
-gap_full_en/
 ├── README.md                    this document
 ├── run_log.json                 times, parameters, package versions and input files
-├── console_log.txt              console output from the run
-├── code/                        copy of the code at the time of the run
-├── data/occ/grp={group}/        filtered records per group and country (parquet, 15 GB)
-├── data/bench_*.parquet         benchmark species per cell
-├── env/                         environmental variables per cell (land and sea, 10 and 50 km)
-├── gis/cells_{land|marine}_{km}km.gpkg   analysis cells
-├── gis/gap_{land|marine}_{km}km.gpkg     results, one layer per group
+├── code/                        the code (section 7)
+├── data/                        not in the repository (see data/README.md)
+│   ├── occ/grp={group}/           filtered records per group and country (parquet, 15 GB)
+│   └── bench_*.parquet            benchmark species per cell
+├── env/                         not in the repository (see env/README.md)
+│   ├── env_{realm}_{km}km.parquet environmental variables per cell
+│   └── raw/                       downloaded raw environmental data
+├── gis/                         not in the repository (see gis/README.md)
+│   ├── cells_{realm}_{km}km.gpkg  analysis cells
+│   └── gap_{realm}_{km}km.gpkg    results, one layer per group
+├── reference/                   Natural Earth countries (see reference/README.md)
+├── runs/                        not in the repository: runs for the pilot and test regions
 ├── maps/                        maps
 ├── figures/                     figures
 └── tables/                      tables (CSV)
@@ -279,7 +283,7 @@ The period, atlas, robustness and stratum columns only exist at the main resolut
 | `env_pca_loadings_{realm}_{km}km.csv` | PCA loadings of the environmental variables |
 | `step0_*.csv`, `species_list.csv` | filters, records per group and country file, list lengths, species lists |
 
-**Raw environmental data** (WorldClim, EarthEnv, Bio-ORACLE and Marine Regions) are shared by all runs and stored in `D:\beagle\analyses\env_raw`.
+**Raw environmental data** (WorldClim, EarthEnv, Bio-ORACLE and Marine Regions) are downloaded on first use to `env/raw/` (or the folder in `GAP_ENV_RAW`) and shared by all runs.
 
 ---
 
@@ -310,22 +314,60 @@ The period, atlas, robustness and stratum columns only exist at the main resolut
 
 ## 7. Reproduction
 
-The code is in `C:\Users\au79972\code_workspace\beagle\gap_analysis\`. A copy of the code as it was at the time of the run is in `code/`.
+The code is in `code/`. Set up the conda environment once:
 
 ```
+conda env create -f code/environment.yml
 conda activate beagle_gap
-python -u run_gap.py --region full --out D:\beagle\analyses\gap_full_en   # this run
-python -u run_gap.py --region pilot                     # only DK, DE, NL, PL and CZ
-python -u run_gap.py --region test                      # DK, EE, MT and CY (quick code check)
-python -u run_gap.py --region full --groups birds amphibians   # selected groups
-python -u run_gap.py --region full --steps 2 3 4        # selected steps
 ```
 
-- **Output folder:** results are written to `--out`, by default `D:\beagle\analyses\gap_{region}`.
+### How the code is meant to be used
+
+The pipeline has two parts:
+
+1. **Step 0 (preparation)** turns the GBIF downloads into the analysis data. It is the only step that reads the GBIF inputs, which are large and not in this repository, and it is **not expected to be re-run by users**.
+2. **Steps 1–4 (analysis)** only read step 0's output and rebuild everything else: environmental variables, analyses, simulation, tables, maps and figures. This is the part to re-run when you change parameters in `code/config.py`.
+
+| Step 0 reads (not in the repository) | Setting | Step 0 writes (needed by steps 1–4) |
+|---|---|---|
+| Cleaned GBIF occurrences, one parquet file per country | `OCC_DIR` / `GAP_OCC_DIR` | `data/occ/grp={group}/*.parquet` (about 15 GB) |
+| Species habitat flags (`taxon_traits.parquet`) | `TRAITS` / `GAP_TRAITS` | `gis/cells_{realm}_{km}km.gpkg` (about 40 MB) |
+
+Steps 0 and 4 also read the Natural Earth countries in `reference/`, which are in the repository.
+
+> **The step 0 output is not distributed yet.** Until it is, steps 1–4 can only be re-run by someone who already has `data/occ/` and `gis/cells_*.gpkg`. The tables, figures and maps of the full run are in this repository.
+
+### Running steps 1–4
+
+With the step 0 output in `data/occ/` and `gis/`, run from the repository folder:
+
+```
+python -u code/run_gap.py --steps 1 2 3 4
+```
+
+This rewrites `env/`, `data/bench_*`, `gis/gap_*`, `tables/`, `maps/`, `figures/` and `run_log.json` in the repository folder. `git status` then shows which results changed.
+
+Other options:
+
+```
+python -u code/run_gap.py --groups birds amphibians --steps 1 2 3 4   # selected groups
+python -u code/run_gap.py                                             # all steps, incl. step 0 (needs the GBIF inputs)
+python -u code/run_gap.py --region test                               # DK, EE, MT and CY into runs/gap_test (quick code check; needs the GBIF inputs)
+```
+
+### Folders and paths
+
+- **Output folder:** the full region (the default) writes into the repository's own folders. The smaller regions (`pilot`, `test`) write to `runs/gap_{region}/`, which is not tracked, so they never overwrite the full results. To use another folder, pass `--out <folder>` or set `GAP_OUT`.
+- **Paths outside the repository** can be set with environment variables, without editing the code:
+
+  | Variable | Default | Used by |
+  |---|---|---|
+  | `GAP_OCC_DIR` | the original author's GBIF folder | step 0 |
+  | `GAP_TRAITS` | the original author's traits file | step 0 |
+  | `GAP_ENV_RAW` | `env/raw/` in the repository | steps 0 and 1 (downloaded rasters and Marine Regions layers, several GB; downloaded on first use) |
+
 - **Same groups:** steps 1–4 must be run with the same groups as step 0.
-- **Cell files:** the files in `gis/` are reused if they exist. Delete them if the countries or cell parameters change.
-  - For this run, the cell files were copied from `gap_full`, with the sea basin names translated to English.
-  - Building them from scratch takes about 45 minutes.
+- **Cell files:** step 0 reuses the files in `gis/` if they exist. Delete them if the countries or cell parameters change. Building them from scratch takes about 45 minutes.
 
 | Step | Script | Content | Time (this run) |
 |---|---|---|---|
@@ -338,10 +380,7 @@ python -u run_gap.py --region full --steps 2 3 4        # selected steps
 - **Machine:** 36 cores and 512 GB RAM.
 - **Parallel processes:** set in `config.py` with `STEP0_WORKERS` (4) and `GROUP_WORKERS` (8), or with the environment variables `GAP_STEP0_WORKERS` and `GAP_GROUP_WORKERS`.
 - **Parameters and functions:** all analysis parameters are in `config.py`, and the analysis functions are in `gap_lib.py`.
-
-**Differences from `gap_full`.**
-- **Same results:** all names (groups, classes, columns, files and sea basins) are now in English. A comparison of `summary_by_country.csv`, `robustness.csv` and `D_atlas_correlations.csv` between the two runs shows identical values.
-- **Simulation (E) only:** the random sample of cells differs, because each group's random generator is seeded with the group key, and the keys have changed. The conclusions are unchanged. With all data kept, median C is 0.80 and the share classed as well surveyed is 52 % in both runs. With 10 % of data kept, the share is 2 % in both.
+- **Random draws:** the simulation (E) seeds each group's random generator with the group key, so renaming a group changes its sample of cells.
 
 ---
 

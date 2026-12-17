@@ -1,20 +1,21 @@
 """
 Runs the gap analysis (steps 0-4) and documents the run.
 
-  python run_gap.py                              pilot region, default groups, all steps
-  python run_gap.py --region full                all downloaded countries
+  python run_gap.py --steps 1 2 3 4              full region, from an existing step 0 output
+  python run_gap.py                              full region, all steps (needs the GBIF inputs)
   python run_gap.py --groups birds amphibians    only these groups
-  python run_gap.py --region full --steps 2 3 4  only these steps
-  python run_gap.py --region full --out D:\\beagle\\analyses\\gap_full_en
+  python run_gap.py --region test                quick check of the code (into runs/gap_test)
 
-  --region   pilot (DK, DE, NL, PL, CZ), full (all files in OCC_DIR)
+  --region   full (all files in OCC_DIR; default), pilot (DK, DE, NL, PL, CZ)
              or test (DK, EE, MT, CY; quick check of the code)
   --groups   group keys from GROUP_DEFS in config.py (default: DEFAULT_GROUPS)
   --steps    0 prepare, 1 environment, 2 analyses, 3 simulation, 4 maps
-  --out      output folder (default: D:\\beagle\\analyses\\gap_{region})
+  --out      output folder (default: the repository folder for full,
+             runs/gap_{region} for the other regions; see OUT in config.py)
 
-Results go to the output folder. Steps 1-4 must be run
-with the same groups as step 0 (step 0 only extracts the chosen groups).
+Step 0 is the only step that reads the GBIF inputs (OCC_DIR, TRAITS). Steps
+1-4 only need its output (data/occ/, gis/cells_*.gpkg) and must be run with
+the same groups as step 0 (step 0 only extracts the chosen groups).
 
 Run in the conda environment 'beagle_gap' (environment.yml).
 
@@ -68,7 +69,7 @@ def main():
 
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--region", default="pilot")
+    ap.add_argument("--region", default="full")
     ap.add_argument("--groups", nargs="*")
     ap.add_argument("--steps", nargs="*", type=int, default=list(STEPS))
     ap.add_argument("--out")
@@ -92,7 +93,6 @@ def main():
     log["platform"] = platform.platform()
     log["packages"] = {p: version(p) for p in PACKAGES}
     log["region"] = config.REGION
-    log["countries"] = config.COUNTRIES
     log["groups"] = {g: config.GROUP_DEFS[g] for g in config.GROUPS}
     log["parameters"] = {
         k: getattr(config, k) for k in [
@@ -105,8 +105,12 @@ def main():
             "SIM_REPS", "SIM_FRACTIONS", "SIM_NARROW_N_SPECIES", "SEED",
         ]
     }
-    log["inputs"] = [file_info(config.OCC_DIR / f"{c}.parquet") for c in config.COUNTRIES] \
-        + [file_info(config.TRAITS), file_info(config.NE_COUNTRIES)]
+    # The countries and the GBIF input files describe step 0, so they are only
+    # updated when step 0 runs (later steps may run without the GBIF inputs)
+    if 0 in args.steps:
+        log["countries"] = config.COUNTRIES
+        log["inputs"] = [file_info(config.OCC_DIR / f"{c}.parquet") for c in config.COUNTRIES] \
+            + [file_info(config.TRAITS), file_info(config.NE_COUNTRIES)]
     log.setdefault("steps", {})
 
     for s in args.steps:
@@ -128,13 +132,16 @@ def main():
         log_file.write_text(json.dumps(log, indent=2, ensure_ascii=False, default=str),
                             encoding="utf-8")
 
-    # Copy of the code next to the results
+    # Copy of the code next to the results (not needed when the output folder
+    # is the repository itself, where code/ already is the code)
     code_dir = config.OUT / "code"
-    code_dir.mkdir(exist_ok=True)
+    here = Path(__file__).resolve().parent
 
-    for f in Path(__file__).parent.glob("*.*"):
-        if f.suffix in (".py", ".yml"):
-            shutil.copy2(f, code_dir / f.name)
+    if code_dir.resolve() != here:
+        code_dir.mkdir(exist_ok=True)
+        for f in here.glob("*.*"):
+            if f.suffix in (".py", ".yml"):
+                shutil.copy2(f, code_dir / f.name)
 
     print(f"\nDone. Log: {log_file}")
 

@@ -1,16 +1,22 @@
 """
 Shared settings for the sampling-effort gap analysis (GBIF, Europe).
 
-Generalised from the Lepidoptera pilot (../gap_pilot) to:
-  * any set of taxonomic groups (GROUP_DEFS), on land/freshwater or in the sea
-  * a pilot region or all downloaded countries (REGIONS)
+Covers any set of taxonomic groups (GROUP_DEFS), on land/freshwater or in the
+sea, for all downloaded countries or a smaller region (REGIONS).
 
 Which region and groups are run is set by run_gap.py through environment
 variables, so every step sees the same choice:
 
-  GAP_REGION   "pilot" (default), "test" or "full"
+  GAP_REGION   "full" (default), "pilot" or "test"
   GAP_GROUPS   comma-separated group keys (default: DEFAULT_GROUPS)
-  GAP_OUT      output folder (default: D:/beagle/analyses/gap_{region})
+  GAP_OUT      output folder (default: the repository folder for "full",
+               runs/gap_{region} in the repository for the other regions)
+
+Paths outside the repository can be set with environment variables:
+
+  GAP_OCC_DIR  cleaned GBIF occurrences (step 0 only)
+  GAP_TRAITS   species habitat flags (step 0 only)
+  GAP_ENV_RAW  raw environmental data (default: env/raw in the repository)
 
 All steps read from here, so a run is fully described by this file + the
 code. run_gap.py saves a copy of both together with the results.
@@ -24,16 +30,21 @@ from pathlib import Path
 # PATHS
 # ============================================================
 
-OCC_DIR = Path(r"D:\beagle\gbif\europe_occurrences\processed\occurrences_clean")
+# The repository folder (this file is in code/)
+REPO = Path(__file__).resolve().parent.parent
 
-TRAITS = Path(r"D:\beagle\gbif\taxon_traits\taxon_traits.parquet")
+# GBIF inputs, only read by step 0 (not in the repository)
+OCC_DIR = Path(os.environ.get("GAP_OCC_DIR")
+               or r"D:\beagle\gbif\europe_occurrences\processed\occurrences_clean")
 
-NE_COUNTRIES = Path(
-    r"D:\beagle\gbif\europe_occurrences\processed\reference\ne_50m_admin_0_countries.zip"
-)
+TRAITS = Path(os.environ.get("GAP_TRAITS")
+              or r"D:\beagle\gbif\taxon_traits\taxon_traits.parquet")
 
-# Raw environmental data, shared between runs (downloaded once)
-ENV_RAW = Path(r"D:\beagle\analyses\env_raw")
+# Natural Earth countries, shipped with the repository (reference/README.md)
+NE_COUNTRIES = REPO / "reference" / "ne_50m_admin_0_countries.zip"
+
+# Raw environmental data, shared between runs (downloaded once by steps 0 and 1)
+ENV_RAW = Path(os.environ.get("GAP_ENV_RAW") or REPO / "env" / "raw")
 
 
 # ============================================================
@@ -49,11 +60,15 @@ REGIONS = {
     "full": sorted(p.stem for p in OCC_DIR.glob("*.parquet")),
 }
 
-REGION = os.environ.get("GAP_REGION", "pilot")
+REGION = os.environ.get("GAP_REGION", "full")
 
 COUNTRIES = REGIONS[REGION]
 
-OUT = Path(os.environ.get("GAP_OUT") or Path(r"D:\beagle\analyses") / f"gap_{REGION}")
+# The full run writes into the repository's own folders (data/, env/, gis/,
+# tables/, maps/, figures/). Smaller regions go to runs/, so they never
+# overwrite the full results.
+OUT = Path(os.environ.get("GAP_OUT")
+           or (REPO if REGION == "full" else REPO / "runs" / f"gap_{REGION}"))
 
 DATA = OUT / "data"
 ENV = OUT / "env"

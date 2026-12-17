@@ -7,6 +7,9 @@ console_log.txt
 # DuckDB spill folder (DUCKDB_TEMP in code/config.py)
 duckdb_tmp/
 
+# Runs for smaller regions (--region pilot/test), kept apart from the full run
+runs/
+
 # Unfinished downloads
 *.part
 

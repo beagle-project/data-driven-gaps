@@ -393,7 +393,9 @@ def fig_classes():
     s = s[s.apply(lambda r: r["km"] == MAIN_KM[r["realm"]], axis=1)]
     h = s.pivot(index="country", columns="group", values="share_well_surveyed")
     h = h[[g for g in GROUPS if g in h.columns]]
-    order = [c for c in COUNTRIES if c in h.index] + (["All"] if "All" in h.index else [])
+    # Countries as step 0 assigned them to the cells (not COUNTRIES, which for
+    # the full region lists OCC_DIR and so needs the GBIF files)
+    order = sorted(c for c in h.index if c != "All") + (["All"] if "All" in h.index else [])
     h = h.reindex(order)
 
     fig, ax = plt.subplots(figsize=(0.6 * h.shape[1] + 3, 0.28 * h.shape[0] + 2))
@@ -484,7 +486,7 @@ def fig_atlas():
             .set_index("country")["spearman_rho"]
 
         # Only countries where the atlas survived the filters
-        ccs = [cc for cc in COUNTRIES if cc in set(g["atlas_country"])]
+        ccs = sorted(set(g["atlas_country"].dropna()))
         if not ccs:
             continue
 
