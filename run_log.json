@@ -1,0 +1,870 @@
+{
+  "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.0",
+    "geopandas": "1.2.0",
+    "pyogrio": "0.13.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "region": "full",
+  "countries": [
+    "AD",
+    "AL",
+    "AT",
+    "BA",
+    "BE",
+    "BG",
+    "BY",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IS",
+    "IT",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MC",
+    "MD",
+    "ME",
+    "MK",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "RS",
+    "RU",
+    "SE",
+    "SI",
+    "SK",
+    "SM",
+    "TR",
+    "UA",
+    "VA",
+    "XK"
+  ],
+  "groups": {
+    "birds": {
+      "realm": "land",
+      "label": "Birds",
+      "l_min": 5,
+      "where": "class = 'Aves'"
+    },
+    "mammals": {
+      "realm": "land",
+      "label": "Mammals (excl. bats)",
+      "l_min": 2,
+      "where": "class = 'Mammalia' and \"order\" <> 'Chiroptera' and not (\"order\" in ('Cetacea', 'Sirenia') or family in ('Phocidae', 'Otariidae', 'Odobenidae'))"
+    },
+    "bats": {
+      "realm": "land",
+      "label": "Bats",
+      "l_min": 2,
+      "where": "\"order\" = 'Chiroptera'"
+    },
+    "insects": {
+      "realm": "land",
+      "label": "Insects (excl. Lepidoptera)",
+      "l_min": 5,
+      "where": "class = 'Insecta' and \"order\" <> 'Lepidoptera'"
+    },
+    "butterflies": {
+      "realm": "land",
+      "label": "Butterflies",
+      "l_min": 3,
+      "where": "\"order\" = 'Lepidoptera' and family in ('Papilionidae', 'Pieridae', 'Lycaenidae', 'Riodinidae', 'Nymphalidae', 'Hesperiidae')"
+    },
+    "moths": {
+      "realm": "land",
+      "label": "Moths",
+      "l_min": 5,
+      "where": "\"order\" = 'Lepidoptera' and family not in ('Papilionidae', 'Pieridae', 'Lycaenidae', 'Riodinidae', 'Nymphalidae', 'Hesperiidae')"
+    },
+    "other_invertebrates": {
+      "realm": "land",
+      "label": "Other invertebrates",
+      "l_min": 3,
+      "where": "kingdom = 'Animalia' and coalesce(phylum, '') <> 'Chordata' and coalesce(class, '') <> 'Insecta'"
+    },
+    "amphibians": {
+      "realm": "land",
+      "label": "Amphibians",
+      "l_min": 2,
+      "where": "class = 'Amphibia'"
+    },
+    "reptiles": {
+      "realm": "land",
+      "label": "Reptiles",
+      "l_min": 2,
+      "where": "class = 'Reptilia'"
+    },
+    "freshwater_fish": {
+      "realm": "land",
+      "label": "Freshwater fish",
+      "l_min": 3,
+      "where": "class in ('Actinopterygii', 'Actinopteri', 'Teleostei', 'Chondrostei', 'Holostei', 'Cladistii', 'Elasmobranchii', 'Holocephali', 'Petromyzonti', 'Cephalaspidomorphi', 'Myxini', 'Dipneusti', 'Coelacanthi')"
+    },
+    "vascular_plants": {
+      "realm": "land",
+      "label": "Vascular plants",
+      "l_min": 10,
+      "where": "phylum = 'Tracheophyta'"
+    },
+    "bryophytes": {
+      "realm": "land",
+      "label": "Bryophytes",
+      "l_min": 5,
+      "where": "phylum in ('Bryophyta', 'Marchantiophyta', 'Anthocerotophyta')"
+    },
+    "fungi": {
+      "realm": "land",
+      "label": "Fungi (excl. lichens)",
+      "l_min": 5,
+      "where": "kingdom = 'Fungi' and coalesce(class, '') not in ('Lecanoromycetes', 'Lichinomycetes', 'Arthoniomycetes', 'Candelariomycetes')"
+    },
+    "lichens": {
+      "realm": "land",
+      "label": "Lichens",
+      "l_min": 5,
+      "where": "class in ('Lecanoromycetes', 'Lichinomycetes', 'Arthoniomycetes', 'Candelariomycetes')"
+    },
+    "dragonflies": {
+      "realm": "land",
+      "label": "Dragonflies and damselflies",
+      "l_min": 3,
+      "where": "\"order\" = 'Odonata'"
+    },
+    "grasshoppers": {
+      "realm": "land",
+      "label": "Grasshoppers and crickets",
+      "l_min": 3,
+      "where": "\"order\" = 'Orthoptera'"
+    },
+    "bees": {
+      "realm": "land",
+      "label": "Bees",
+      "l_min": 3,
+      "where": "family in ('Apidae', 'Andrenidae', 'Halictidae', 'Megachilidae', 'Colletidae', 'Melittidae')"
+    },
+    "beetles": {
+      "realm": "land",
+      "label": "Beetles",
+      "l_min": 5,
+      "where": "\"order\" = 'Coleoptera'"
+    },
+    "spiders": {
+      "realm": "land",
+      "label": "Spiders",
+      "l_min": 3,
+      "where": "\"order\" = 'Araneae'"
+    },
+    "molluscs": {
+      "realm": "land",
+      "label": "Molluscs",
+      "l_min": 3,
+      "where": "phylum = 'Mollusca'"
+    },
+    "marine_fish": {
+      "realm": "marine",
+      "label": "Marine fish",
+      "l_min": 3,
+      "where": "class in ('Actinopterygii', 'Actinopteri', 'Teleostei', 'Chondrostei', 'Holostei', 'Cladistii', 'Elasmobranchii', 'Holocephali', 'Petromyzonti', 'Cephalaspidomorphi', 'Myxini', 'Dipneusti', 'Coelacanthi')"
+    },
+    "marine_mammals": {
+      "realm": "marine",
+      "label": "Marine mammals",
+      "l_min": 2,
+      "marine_flag": false,
+      "where": "(\"order\" in ('Cetacea', 'Sirenia') or family in ('Phocidae', 'Otariidae', 'Odobenidae'))"
+    },
+    "marine_invertebrates": {
+      "realm": "marine",
+      "label": "Marine invertebrates",
+      "l_min": 5,
+      "where": "kingdom = 'Animalia' and coalesce(class, '') not in ('Actinopterygii', 'Actinopteri', 'Teleostei', 'Chondrostei', 'Holostei', 'Cladistii', 'Elasmobranchii', 'Holocephali', 'Petromyzonti', 'Cephalaspidomorphi', 'Myxini', 'Dipneusti', 'Coelacanthi', 'Aves', 'Mammalia', 'Amphibia', 'Reptilia')"
+    },
+    "seabirds": {
+      "realm": "marine",
+      "label": "Seabirds",
+      "l_min": 3,
+      "marine_flag": false,
+      "where": "class = 'Aves' and (family in ('Alcidae', 'Procellariidae', 'Hydrobatidae', 'Oceanitidae', 'Diomedeidae', 'Sulidae', 'Phalacrocoracidae', 'Laridae', 'Stercorariidae', 'Gaviidae') or genus in ('Melanitta', 'Somateria', 'Polysticta', 'Clangula', 'Histrionicus'))"
+    },
+    "seaweeds_seagrasses": {
+      "realm": "marine",
+      "label": "Seaweeds and seagrasses",
+      "l_min": 3,
+      "marine_flag": false,
+      "where": "(class in ('Florideophyceae', 'Bangiophyceae', 'Phaeophyceae', 'Ulvophyceae') or family in ('Zosteraceae', 'Posidoniaceae', 'Cymodoceaceae'))",
+      "habitat": "not (is_freshwater and not is_marine)"
+    }
+  },
+  "parameters": {
+    "CELL_SIZES_KM": [
+      10,
+      50
+    ],
+    "MAIN_KM": {
+      "land": 10,
+      "marine": 50
+    },
+    "MIN_LAND_SHARE": 0.1,
+    "MIN_REGION_SHARE": 0.5,
+    "MIN_EEZ_SHARE": 0.1,
+    "BASIN_KEYWORDS": {
+      "Baltic Sea": [
+        "Baltic",
+        "Bothnia",
+        "Gulf of Finland",
+        "Gulf of Riga"
+      ],
+      "Mediterranean Sea": [
+        "Mediterranean",
+        "Adriatic",
+        "Aegean",
+        "Ionian",
+        "Tyrrhenian",
+        "Ligurian",
+        "Balearic",
+        "Alboran",
+        "Levantine",
+        "Marmara"
+      ],
+      "Black Sea": [
+        "Black Sea",
+        "Azov"
+      ]
+    },
+    "SAME_BASIN": true,
+    "SPECIES_RANKS": [
+      "SPECIES",
+      "SUBSPECIES",
+      "VARIETY",
+      "FORM"
+    ],
+    "EXCLUDE_BASIS": [
+      "FOSSIL_SPECIMEN",
+      "LIVING_SPECIMEN",
+      "MATERIAL_CITATION"
+    ],
+    "MAX_UNCERTAINTY_M": 5000,
+    "EVENT_GRAIN_M": 1000,
+    "PLACEHOLDER_DATES": [
+      [
+        1,
+        1
+      ],
+      [
+        12,
+        31
+      ]
+    ],
+    "PERIOD_MAIN": [
+      2000,
+      2026
+    ],
+    "PERIODS": {
+      "2000_2009": [
+        2000,
+        2009
+      ],
+      "2010_2019": [
+        2010,
+        2019
+      ],
+      "2020_2026": [
+        2020,
+        2026
+      ]
+    },
+    "ATLAS_DATASETS": {
+      "butterflies": {
+        "6ef3e630-925e-11da-8900-b8a03c50a862": "PL",
+        "cb429b64-d789-47bb-a7d8-379657c5e407": "NL",
+        "7f513bfc-f762-11e1-a439-00145eb45e9a": "DK"
+      }
+    },
+    "ATLAS_COMMON_FREQ": 0.5,
+    "WORLDCLIM_BIO": [
+      1,
+      4,
+      5,
+      6,
+      12,
+      15
+    ],
+    "LANDCOVER": {
+      "1": "lc_needleleaf",
+      "3": "lc_broadleaf",
+      "4": "lc_mixed_trees",
+      "5": "lc_shrubs",
+      "6": "lc_herbaceous",
+      "7": "lc_cultivated",
+      "8": "lc_flooded",
+      "9": "lc_urban",
+      "12": "lc_water"
+    },
+    "BIO_ORACLE": {
+      "depth_mean": [
+        "terrain_characteristics",
+        "bathymetry_mean",
+        "1970-01-01T00:00:00Z"
+      ],
+      "depth_min": [
+        "terrain_characteristics",
+        "bathymetry_min",
+        "1970-01-01T00:00:00Z"
+      ],
+      "depth_max": [
+        "terrain_characteristics",
+        "bathymetry_max",
+        "1970-01-01T00:00:00Z"
+      ],
+      "sst_mean": [
+        "thetao_baseline_2000_2019_depthsurf",
+        "thetao_mean",
+        "2010-01-01"
+      ],
+      "sst_range": [
+        "thetao_baseline_2000_2019_depthsurf",
+        "thetao_range",
+        "2010-01-01"
+      ],
+      "sbt_mean": [
+        "thetao_baseline_2000_2019_depthmax",
+        "thetao_mean",
+        "2010-01-01"
+      ],
+      "sss_mean": [
+        "so_baseline_2000_2019_depthsurf",
+        "so_mean",
+        "2010-01-01"
+      ],
+      "sbs_mean": [
+        "so_baseline_2000_2019_depthmax",
+        "so_mean",
+        "2010-01-01"
+      ],
+      "o2_bottom": [
+        "o2_baseline_2000_2018_depthmax",
+        "o2_mean",
+        "2010-01-01"
+      ],
+      "chl_mean": [
+        "chl_baseline_2000_2018_depthsurf",
+        "chl_mean",
+        "2010-01-01"
+      ],
+      "ice_mean": [
+        "siconc_baseline_2000_2020_depthsurf",
+        "siconc_mean",
+        "2010-01-01"
+      ],
+      "current_mean": [
+        "sws_baseline_2000_2019_depthsurf",
+        "sws_mean",
+        "2010-01-01"
+      ]
+    },
+    "ENV_PCA_VARIANCE": 0.9,
+    "N_STRATA": 8,
+    "DEFAULTS": {
+      "min_t": 10,
+      "ref_min_t": 30,
+      "ref_compl": 0.8,
+      "k": 10,
+      "k_min": 5,
+      "d_max_km": 300,
+      "p_bench": 0.5,
+      "high": 0.8,
+      "l_min_factor": 1.0
+    },
+    "ROBUSTNESS": {
+      "l_min_low": {
+        "l_min_factor": 0.6
+      },
+      "l_min_high": {
+        "l_min_factor": 2.0
+      },
+      "min_t_20": {
+        "min_t": 20
+      },
+      "ref_compl_070": {
+        "ref_compl": 0.7
+      },
+      "ref_compl_090": {
+        "ref_compl": 0.9
+      },
+      "k_20": {
+        "k": 20,
+        "k_min": 10
+      },
+      "d_max_200": {
+        "d_max_km": 200
+      },
+      "d_max_500": {
+        "d_max_km": 500
+      },
+      "p_bench_070": {
+        "p_bench": 0.7
+      },
+      "high_070": {
+        "high": 0.7
+      },
+      "high_090": {
+        "high": 0.9
+      }
+    },
+    "CLASSES": [
+      "No data",
+      "Incidental records only",
+      "Cannot be assessed",
+      "Poorly surveyed",
+      "Partially surveyed",
+      "Saturated lists, species missing",
+      "Well surveyed"
+    ],
+    "GAP_CLASSES": [
+      "No data",
+      "Incidental records only",
+      "Poorly surveyed",
+      "Partially surveyed",
+      "Saturated lists, species missing"
+    ],
+    "SIM_N_CELLS": 60,
+    "SIM_REPS": 5,
+    "SIM_FRACTIONS": [
+      0.02,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "SIM_NARROW_N_SPECIES": 5,
+    "SEED": 42
+  },
+  "inputs": [
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\AD.parquet",
+      "bytes": 5820129,
+      "modified": "2026-09-21T14:02:26"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\AL.parquet",
+      "bytes": 9584077,
+      "modified": "2026-09-21T14:02:39"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\AT.parquet",
+      "bytes": 1023639379,
+      "modified": "2026-09-21T14:04:08"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\BA.parquet",
+      "bytes": 6626960,
+      "modified": "2026-09-21T14:05:18"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\BE.parquet",
+      "bytes": 1348360379,
+      "modified": "2026-09-21T14:13:07"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\BG.parquet",
+      "bytes": 121255804,
+      "modified": "2026-09-21T14:15:34"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\BY.parquet",
+      "bytes": 40124622,
+      "modified": "2026-09-21T14:17:34"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\CH.parquet",
+      "bytes": 1512612599,
+      "modified": "2026-09-21T14:28:24"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\CY.parquet",
+      "bytes": 4276656,
+      "modified": "2026-09-21T14:29:09"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\CZ.parquet",
+      "bytes": 395215574,
+      "modified": "2026-09-21T14:35:00"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\DE.parquet",
+      "bytes": 3702427868,
+      "modified": "2026-09-21T15:08:17"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\DK.parquet",
+      "bytes": 2589010090,
+      "modified": "2026-09-21T15:44:47"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\EE.parquet",
+      "bytes": 367833370,
+      "modified": "2026-09-21T15:54:39"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\ES.parquet",
+      "bytes": 3927270143,
+      "modified": "2026-09-21T16:54:49"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\FI.parquet",
+      "bytes": 2136920093,
+      "modified": "2026-09-21T17:34:33"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\FR.parquet",
+      "bytes": 9594157142,
+      "modified": "2026-09-21T20:19:00"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\GB.parquet",
+      "bytes": 13428374524,
+      "modified": "2026-09-22T00:21:32"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\GR.parquet",
+      "bytes": 192647796,
+      "modified": "2026-09-22T00:38:38"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\HR.parquet",
+      "bytes": 77050546,
+      "modified": "2026-09-22T00:49:26"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\HU.parquet",
+      "bytes": 129447608,
+      "modified": "2026-09-22T01:01:42"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\IE.parquet",
+      "bytes": 224676338,
+      "modified": "2026-09-22T01:18:17"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\IS.parquet",
+      "bytes": 92269771,
+      "modified": "2026-09-22T01:31:02"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\IT.parquet",
+      "bytes": 619048586,
+      "modified": "2026-09-22T02:01:58"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\LI.parquet",
+      "bytes": 4537225,
+      "modified": "2026-09-22T02:09:54"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\LT.parquet",
+      "bytes": 69780924,
+      "modified": "2026-09-22T02:22:48"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\LU.parquet",
+      "bytes": 146851846,
+      "modified": "2026-09-22T02:40:11"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\LV.parquet",
+      "bytes": 30569459,
+      "modified": "2026-09-22T02:51:28"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\MC.parquet",
+      "bytes": 445998,
+      "modified": "2026-09-22T02:57:43"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\MD.parquet",
+      "bytes": 6249176,
+      "modified": "2026-09-22T03:06:47"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\ME.parquet",
+      "bytes": 11178581,
+      "modified": "2026-09-22T03:17:16"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\MK.parquet",
+      "bytes": 9249152,
+      "modified": "2026-09-22T03:28:26"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\MT.parquet",
+      "bytes": 4986022,
+      "modified": "2026-09-22T03:38:29"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\NL.parquet",
+      "bytes": 5694181106,
+      "modified": "2026-09-22T07:10:35"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\NO.parquet",
+      "bytes": 3713565426,
+      "modified": "2026-09-22T10:20:37"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\PL.parquet",
+      "bytes": 645856216,
+      "modified": "2026-09-22T10:25:40"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\PT.parquet",
+      "bytes": 1057769025,
+      "modified": "2026-09-22T10:32:18"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\RO.parquet",
+      "bytes": 78579379,
+      "modified": "2026-09-22T10:34:35"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\RS.parquet",
+      "bytes": 65931509,
+      "modified": "2026-09-22T10:36:57"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\RU.parquet",
+      "bytes": 720128110,
+      "modified": "2026-09-22T10:42:46"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\SE.parquet",
+      "bytes": 9403607379,
+      "modified": "2026-09-22T11:30:46"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\SI.parquet",
+      "bytes": 47520502,
+      "modified": "2026-09-22T11:35:49"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\SK.parquet",
+      "bytes": 208190797,
+      "modified": "2026-09-22T11:42:10"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\SM.parquet",
+      "bytes": 214927,
+      "modified": "2026-09-22T11:43:44"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\TR.parquet",
+      "bytes": 24681875,
+      "modified": "2026-09-22T11:47:26"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\UA.parquet",
+      "bytes": 222492340,
+      "modified": "2026-09-22T11:54:45"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\VA.parquet",
+      "bytes": 204887,
+      "modified": "2026-09-22T11:57:19"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\occurrences_clean\\XK.parquet",
+      "bytes": 2082170,
+      "modified": "2026-09-22T12:00:40"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\taxon_traits\\taxon_traits.parquet",
+      "bytes": 18457783,
+      "modified": "2026-10-09T22:04:21"
+    },
+    {
+      "path": "D:\\beagle\\gbif\\europe_occurrences\\processed\\reference\\ne_50m_admin_0_countries.zip",
+      "bytes": 799734,
+      "modified": "2026-10-02T12:24:51"
+    }
+  ],
+  "steps": {
+    "step0_prepare": {
+      "start": "2026-12-03T10:20:20",
+      "seconds": 893.7,
+      "groups": [
+        "birds",
+        "mammals",
+        "bats",
+        "insects",
+        "butterflies",
+        "moths",
+        "other_invertebrates",
+        "amphibians",
+        "reptiles",
+        "freshwater_fish",
+        "vascular_plants",
+        "bryophytes",
+        "fungi",
+        "lichens",
+        "dragonflies",
+        "grasshoppers",
+        "bees",
+        "beetles",
+        "spiders",
+        "molluscs",
+        "marine_fish",
+        "marine_mammals",
+        "marine_invertebrates",
+        "seabirds",
+        "seaweeds_seagrasses"
+      ]
+    },
+    "step1_environment": {
+      "start": "2026-12-03T10:35:14",
+      "seconds": 60.4,
+      "groups": [
+        "birds",
+        "mammals",
+        "bats",
+        "insects",
+        "butterflies",
+        "moths",
+        "other_invertebrates",
+        "amphibians",
+        "reptiles",
+        "freshwater_fish",
+        "vascular_plants",
+        "bryophytes",
+        "fungi",
+        "lichens",
+        "dragonflies",
+        "grasshoppers",
+        "bees",
+        "beetles",
+        "spiders",
+        "molluscs",
+        "marine_fish",
+        "marine_mammals",
+        "marine_invertebrates",
+        "seabirds",
+        "seaweeds_seagrasses"
+      ]
+    },
+    "step2_analyses": {
+      "start": "2026-12-03T10:36:15",
+      "seconds": 2539.5,
+      "groups": [
+        "birds",
+        "mammals",
+        "bats",
+        "insects",
+        "butterflies",
+        "moths",
+        "other_invertebrates",
+        "amphibians",
+        "reptiles",
+        "freshwater_fish",
+        "vascular_plants",
+        "bryophytes",
+        "fungi",
+        "lichens",
+        "dragonflies",
+        "grasshoppers",
+        "bees",
+        "beetles",
+        "spiders",
+        "molluscs",
+        "marine_fish",
+        "marine_mammals",
+        "marine_invertebrates",
+        "seabirds",
+        "seaweeds_seagrasses"
+      ]
+    },
+    "step3_simulation": {
+      "start": "2026-12-03T11:18:34",
+      "seconds": 393.3,
+      "groups": [
+        "birds",
+        "mammals",
+        "bats",
+        "insects",
+        "butterflies",
+        "moths",
+        "other_invertebrates",
+        "amphibians",
+        "reptiles",
+        "freshwater_fish",
+        "vascular_plants",
+        "bryophytes",
+        "fungi",
+        "lichens",
+        "dragonflies",
+        "grasshoppers",
+        "bees",
+        "beetles",
+        "spiders",
+        "molluscs",
+        "marine_fish",
+        "marine_mammals",
+        "marine_invertebrates",
+        "seabirds",
+        "seaweeds_seagrasses"
+      ]
+    },
+    "step4_maps": {
+      "start": "2026-12-03T11:25:07",
+      "seconds": 37.2,
+      "groups": [
+        "birds",
+        "mammals",
+        "bats",
+        "insects",
+        "butterflies",
+        "moths",
+        "other_invertebrates",
+        "amphibians",
+        "reptiles",
+        "freshwater_fish",
+        "vascular_plants",
+        "bryophytes",
+        "fungi",
+        "lichens",
+        "dragonflies",
+        "grasshoppers",
+        "bees",
+        "beetles",
+        "spiders",
+        "molluscs",
+        "marine_fish",
+        "marine_mammals",
+        "marine_invertebrates",
+        "seabirds",
+        "seaweeds_seagrasses"
+      ]
+    }
+  }
+}

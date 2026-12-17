@@ -1,0 +1,276 @@
+﻿group,realm,variant,change,same_class_as_main,same_gap_status,share_gaps,share_well_surveyed,n_reference_cells
+birds,land,l_min_low,{'l_min_factor': 0.6},0.891,0.964,0.797,0.203,25689
+birds,land,l_min_high,{'l_min_factor': 2.0},0.846,0.95,0.831,0.169,19369
+birds,land,min_t_20,{'min_t': 20},0.935,0.999,0.808,0.191,23627
+birds,land,ref_compl_070,{'ref_compl': 0.7},0.981,0.987,0.802,0.198,28074
+birds,land,ref_compl_090,{'ref_compl': 0.9},0.955,0.965,0.828,0.17,10396
+birds,land,k_20,"{'k': 20, 'k_min': 10}",0.974,0.98,0.798,0.201,23627
+birds,land,d_max_200,{'d_max_km': 200},0.983,0.987,0.805,0.195,23627
+birds,land,d_max_500,{'d_max_km': 500},0.987,0.99,0.81,0.19,23627
+birds,land,p_bench_070,{'p_bench': 0.7},0.916,0.942,0.749,0.25,23627
+birds,land,high_070,{'high': 0.7},0.848,0.896,0.704,0.296,23627
+birds,land,high_090,{'high': 0.9},0.758,0.865,0.942,0.057,23627
+mammals,land,l_min_low,{'l_min_factor': 0.6},1.0,1.0,0.971,0.028,3095
+mammals,land,l_min_high,{'l_min_factor': 2.0},0.911,0.976,0.993,0.006,412
+mammals,land,min_t_20,{'min_t': 20},0.964,0.995,0.975,0.024,3095
+mammals,land,ref_compl_070,{'ref_compl': 0.7},0.995,0.997,0.971,0.028,3539
+mammals,land,ref_compl_090,{'ref_compl': 0.9},0.991,0.994,0.971,0.028,2252
+mammals,land,k_20,"{'k': 20, 'k_min': 10}",0.99,0.993,0.968,0.03,3095
+mammals,land,d_max_200,{'d_max_km': 200},0.991,0.994,0.968,0.029,3095
+mammals,land,d_max_500,{'d_max_km': 500},0.992,0.995,0.973,0.027,3095
+mammals,land,p_bench_070,{'p_bench': 0.7},0.978,0.985,0.956,0.042,3095
+mammals,land,high_070,{'high': 0.7},0.968,0.977,0.948,0.051,3095
+mammals,land,high_090,{'high': 0.9},0.959,0.98,0.99,0.009,3095
+bats,land,l_min_low,{'l_min_factor': 0.6},1.0,1.0,0.985,0.014,1180
+bats,land,l_min_high,{'l_min_factor': 2.0},0.972,0.99,0.994,0.006,261
+bats,land,min_t_20,{'min_t': 20},0.985,0.996,0.989,0.011,1180
+bats,land,ref_compl_070,{'ref_compl': 0.7},0.999,0.999,0.985,0.014,1240
+bats,land,ref_compl_090,{'ref_compl': 0.9},0.998,0.998,0.985,0.014,1064
+bats,land,k_20,"{'k': 20, 'k_min': 10}",0.996,0.997,0.984,0.015,1180
+bats,land,d_max_200,{'d_max_km': 200},0.997,0.997,0.984,0.014,1180
+bats,land,d_max_500,{'d_max_km': 500},0.997,0.997,0.986,0.014,1180
+bats,land,p_bench_070,{'p_bench': 0.7},0.992,0.993,0.978,0.021,1180
+bats,land,high_070,{'high': 0.7},0.991,0.992,0.976,0.022,1180
+bats,land,high_090,{'high': 0.9},0.989,0.992,0.993,0.006,1180
+insects,land,l_min_low,{'l_min_factor': 0.6},0.902,0.954,0.917,0.002,1064
+insects,land,l_min_high,{'l_min_factor': 2.0},0.892,0.958,0.967,0.001,696
+insects,land,min_t_20,{'min_t': 20},0.943,0.975,0.962,0.001,945
+insects,land,ref_compl_070,{'ref_compl': 0.7},0.951,0.961,0.976,0.001,1780
+insects,land,ref_compl_090,{'ref_compl': 0.9},0.959,0.966,0.904,0.001,575
+insects,land,k_20,"{'k': 20, 'k_min': 10}",0.975,0.982,0.92,0.002,945
+insects,land,d_max_200,{'d_max_km': 200},0.97,0.976,0.914,0.001,945
+insects,land,d_max_500,{'d_max_km': 500},0.952,0.961,0.976,0.001,945
+insects,land,p_bench_070,{'p_bench': 0.7},0.972,0.996,0.933,0.006,945
+insects,land,high_070,{'high': 0.7},0.973,0.993,0.93,0.008,945
+insects,land,high_090,{'high': 0.9},0.984,0.999,0.939,0.0,945
+butterflies,land,l_min_low,{'l_min_factor': 0.6},0.901,0.975,0.894,0.105,12629
+butterflies,land,l_min_high,{'l_min_factor': 2.0},0.88,0.965,0.934,0.064,5635
+butterflies,land,min_t_20,{'min_t': 20},0.948,0.996,0.911,0.089,9910
+butterflies,land,ref_compl_070,{'ref_compl': 0.7},0.995,0.996,0.907,0.093,10772
+butterflies,land,ref_compl_090,{'ref_compl': 0.9},0.984,0.987,0.906,0.089,7382
+butterflies,land,k_20,"{'k': 20, 'k_min': 10}",0.984,0.987,0.901,0.096,9910
+butterflies,land,d_max_200,{'d_max_km': 200},0.986,0.988,0.902,0.095,9910
+butterflies,land,d_max_500,{'d_max_km': 500},0.99,0.992,0.911,0.089,9910
+butterflies,land,p_bench_070,{'p_bench': 0.7},0.961,0.971,0.879,0.12,9910
+butterflies,land,high_070,{'high': 0.7},0.937,0.955,0.863,0.137,9910
+butterflies,land,high_090,{'high': 0.9},0.909,0.946,0.961,0.038,9910
+moths,land,l_min_low,{'l_min_factor': 0.6},0.957,0.993,0.979,0.013,2412
+moths,land,l_min_high,{'l_min_factor': 2.0},0.962,0.994,0.987,0.011,1868
+moths,land,min_t_20,{'min_t': 20},0.972,0.998,0.986,0.012,2188
+moths,land,ref_compl_070,{'ref_compl': 0.7},0.994,0.996,0.984,0.014,3614
+moths,land,ref_compl_090,{'ref_compl': 0.9},0.975,0.978,0.967,0.01,635
+moths,land,k_20,"{'k': 20, 'k_min': 10}",0.994,0.995,0.979,0.014,2188
+moths,land,d_max_200,{'d_max_km': 200},0.993,0.994,0.979,0.012,2188
+moths,land,d_max_500,{'d_max_km': 500},0.995,0.996,0.986,0.011,2188
+moths,land,p_bench_070,{'p_bench': 0.7},0.987,0.993,0.977,0.019,2188
+moths,land,high_070,{'high': 0.7},0.972,0.987,0.971,0.025,2188
+moths,land,high_090,{'high': 0.9},0.976,0.989,0.994,0.001,2188
+other_invertebrates,land,l_min_low,{'l_min_factor': 0.6},0.936,0.989,0.987,0.002,922
+other_invertebrates,land,l_min_high,{'l_min_factor': 2.0},0.949,0.991,0.995,0.001,482
+other_invertebrates,land,min_t_20,{'min_t': 20},0.965,0.995,0.995,0.002,705
+other_invertebrates,land,ref_compl_070,{'ref_compl': 0.7},0.992,0.995,0.994,0.002,1346
+other_invertebrates,land,ref_compl_090,{'ref_compl': 0.9},0.977,0.98,0.971,0.002,451
+other_invertebrates,land,k_20,"{'k': 20, 'k_min': 10}",0.988,0.991,0.981,0.002,705
+other_invertebrates,land,d_max_200,{'d_max_km': 200},0.987,0.989,0.979,0.002,705
+other_invertebrates,land,d_max_500,{'d_max_km': 500},0.992,0.994,0.995,0.002,705
+other_invertebrates,land,p_bench_070,{'p_bench': 0.7},0.986,0.996,0.986,0.005,705
+other_invertebrates,land,high_070,{'high': 0.7},0.982,0.995,0.985,0.007,705
+other_invertebrates,land,high_090,{'high': 0.9},0.99,0.998,0.991,0.0,705
+amphibians,land,l_min_low,{'l_min_factor': 0.6},1.0,1.0,0.972,0.027,1774
+amphibians,land,l_min_high,{'l_min_factor': 2.0},0.952,0.976,0.995,0.005,319
+amphibians,land,min_t_20,{'min_t': 20},0.976,0.99,0.981,0.018,1774
+amphibians,land,ref_compl_070,{'ref_compl': 0.7},0.999,0.999,0.972,0.027,1818
+amphibians,land,ref_compl_090,{'ref_compl': 0.9},0.999,0.999,0.972,0.027,1698
+amphibians,land,k_20,"{'k': 20, 'k_min': 10}",0.994,0.994,0.971,0.028,1774
+amphibians,land,d_max_200,{'d_max_km': 200},0.994,0.995,0.97,0.028,1774
+amphibians,land,d_max_500,{'d_max_km': 500},0.994,0.995,0.974,0.025,1774
+amphibians,land,p_bench_070,{'p_bench': 0.7},0.989,0.989,0.962,0.037,1774
+amphibians,land,high_070,{'high': 0.7},0.989,0.99,0.961,0.037,1774
+amphibians,land,high_090,{'high': 0.9},0.984,0.987,0.985,0.014,1774
+reptiles,land,l_min_low,{'l_min_factor': 0.6},1.0,1.0,0.987,0.012,698
+reptiles,land,l_min_high,{'l_min_factor': 2.0},0.972,0.987,0.999,0.0,22
+reptiles,land,min_t_20,{'min_t': 20},0.985,0.995,0.992,0.007,698
+reptiles,land,ref_compl_070,{'ref_compl': 0.7},0.999,0.999,0.987,0.012,732
+reptiles,land,ref_compl_090,{'ref_compl': 0.9},0.998,0.998,0.986,0.012,605
+reptiles,land,k_20,"{'k': 20, 'k_min': 10}",0.995,0.996,0.985,0.012,698
+reptiles,land,d_max_200,{'d_max_km': 200},0.995,0.996,0.985,0.012,698
+reptiles,land,d_max_500,{'d_max_km': 500},0.997,0.997,0.988,0.012,698
+reptiles,land,p_bench_070,{'p_bench': 0.7},0.994,0.995,0.982,0.016,698
+reptiles,land,high_070,{'high': 0.7},0.993,0.994,0.981,0.018,698
+reptiles,land,high_090,{'high': 0.9},0.99,0.993,0.994,0.005,698
+freshwater_fish,land,l_min_low,{'l_min_factor': 0.6},0.974,0.992,0.984,0.015,1524
+freshwater_fish,land,l_min_high,{'l_min_factor': 2.0},0.97,0.992,0.994,0.005,293
+freshwater_fish,land,min_t_20,{'min_t': 20},0.977,0.997,0.991,0.009,1007
+freshwater_fish,land,ref_compl_070,{'ref_compl': 0.7},0.998,0.999,0.987,0.012,1090
+freshwater_fish,land,ref_compl_090,{'ref_compl': 0.9},0.997,0.997,0.987,0.012,816
+freshwater_fish,land,k_20,"{'k': 20, 'k_min': 10}",0.995,0.996,0.986,0.013,1007
+freshwater_fish,land,d_max_200,{'d_max_km': 200},0.996,0.996,0.986,0.012,1007
+freshwater_fish,land,d_max_500,{'d_max_km': 500},0.996,0.997,0.988,0.011,1007
+freshwater_fish,land,p_bench_070,{'p_bench': 0.7},0.989,0.991,0.979,0.02,1007
+freshwater_fish,land,high_070,{'high': 0.7},0.987,0.99,0.977,0.022,1007
+freshwater_fish,land,high_090,{'high': 0.9},0.985,0.992,0.996,0.003,1007
+vascular_plants,land,l_min_low,{'l_min_factor': 0.6},0.919,0.982,0.93,0.053,8482
+vascular_plants,land,l_min_high,{'l_min_factor': 2.0},0.895,0.979,0.95,0.044,7022
+vascular_plants,land,min_t_20,{'min_t': 20},0.934,0.993,0.946,0.05,8021
+vascular_plants,land,ref_compl_070,{'ref_compl': 0.7},0.979,0.986,0.94,0.056,12586
+vascular_plants,land,ref_compl_090,{'ref_compl': 0.9},0.918,0.928,0.898,0.035,1961
+vascular_plants,land,k_20,"{'k': 20, 'k_min': 10}",0.979,0.983,0.925,0.058,8021
+vascular_plants,land,d_max_200,{'d_max_km': 200},0.983,0.985,0.928,0.051,8021
+vascular_plants,land,d_max_500,{'d_max_km': 500},0.989,0.991,0.946,0.049,8021
+vascular_plants,land,p_bench_070,{'p_bench': 0.7},0.944,0.968,0.907,0.083,8021
+vascular_plants,land,high_070,{'high': 0.7},0.892,0.938,0.878,0.112,8021
+vascular_plants,land,high_090,{'high': 0.9},0.896,0.951,0.988,0.002,8021
+bryophytes,land,l_min_low,{'l_min_factor': 0.6},0.948,0.994,0.99,0.007,1414
+bryophytes,land,l_min_high,{'l_min_factor': 2.0},0.962,0.994,0.993,0.004,638
+bryophytes,land,min_t_20,{'min_t': 20},0.969,0.998,0.994,0.006,1043
+bryophytes,land,ref_compl_070,{'ref_compl': 0.7},0.995,0.997,0.992,0.006,1693
+bryophytes,land,ref_compl_090,{'ref_compl': 0.9},0.981,0.983,0.977,0.004,214
+bryophytes,land,k_20,"{'k': 20, 'k_min': 10}",0.993,0.995,0.986,0.007,1043
+bryophytes,land,d_max_200,{'d_max_km': 200},0.993,0.994,0.986,0.006,1043
+bryophytes,land,d_max_500,{'d_max_km': 500},0.996,0.997,0.994,0.006,1043
+bryophytes,land,p_bench_070,{'p_bench': 0.7},0.989,0.995,0.986,0.011,1043
+bryophytes,land,high_070,{'high': 0.7},0.976,0.99,0.982,0.015,1043
+bryophytes,land,high_090,{'high': 0.9},0.98,0.995,0.996,0.0,1043
+fungi,land,l_min_low,{'l_min_factor': 0.6},0.939,0.959,0.944,0.0,79
+fungi,land,l_min_high,{'l_min_factor': 2.0},0.961,0.967,0.968,0.0,18
+fungi,land,min_t_20,{'min_t': 20},0.969,0.976,0.967,0.0,38
+fungi,land,ref_compl_070,{'ref_compl': 0.7},0.95,0.95,0.992,0.0,376
+fungi,land,ref_compl_090,{'ref_compl': 0.9},0.984,0.984,0.927,0.0,11
+fungi,land,k_20,"{'k': 20, 'k_min': 10}",0.984,0.984,0.927,0.0,38
+fungi,land,d_max_200,{'d_max_km': 200},0.99,0.99,0.933,0.0,38
+fungi,land,d_max_500,{'d_max_km': 500},0.965,0.966,0.977,0.0,38
+fungi,land,p_bench_070,{'p_bench': 0.7},0.999,1.0,0.943,0.0,38
+fungi,land,high_070,{'high': 0.7},0.998,1.0,0.943,0.0,38
+fungi,land,high_090,{'high': 0.9},1.0,1.0,0.943,0.0,38
+lichens,land,l_min_low,{'l_min_factor': 0.6},0.963,0.991,0.991,0.002,437
+lichens,land,l_min_high,{'l_min_factor': 2.0},0.969,0.991,0.993,0.001,120
+lichens,land,min_t_20,{'min_t': 20},0.977,0.996,0.997,0.001,272
+lichens,land,ref_compl_070,{'ref_compl': 0.7},0.995,0.997,0.995,0.001,577
+lichens,land,ref_compl_090,{'ref_compl': 0.9},0.983,0.985,0.978,0.001,54
+lichens,land,k_20,"{'k': 20, 'k_min': 10}",0.991,0.992,0.985,0.002,272
+lichens,land,d_max_200,{'d_max_km': 200},0.991,0.992,0.985,0.001,272
+lichens,land,d_max_500,{'d_max_km': 500},0.994,0.995,0.997,0.001,272
+lichens,land,p_bench_070,{'p_bench': 0.7},0.992,0.998,0.99,0.003,272
+lichens,land,high_070,{'high': 0.7},0.987,0.996,0.989,0.005,272
+lichens,land,high_090,{'high': 0.9},0.992,0.999,0.994,0.0,272
+dragonflies,land,l_min_low,{'l_min_factor': 0.6},0.943,0.986,0.954,0.045,5431
+dragonflies,land,l_min_high,{'l_min_factor': 2.0},0.939,0.982,0.976,0.023,1707
+dragonflies,land,min_t_20,{'min_t': 20},0.967,0.996,0.965,0.035,3910
+dragonflies,land,ref_compl_070,{'ref_compl': 0.7},0.998,0.998,0.96,0.038,4103
+dragonflies,land,ref_compl_090,{'ref_compl': 0.9},0.995,0.996,0.961,0.037,3215
+dragonflies,land,k_20,"{'k': 20, 'k_min': 10}",0.992,0.993,0.958,0.039,3910
+dragonflies,land,d_max_200,{'d_max_km': 200},0.994,0.994,0.958,0.039,3910
+dragonflies,land,d_max_500,{'d_max_km': 500},0.994,0.995,0.963,0.036,3910
+dragonflies,land,p_bench_070,{'p_bench': 0.7},0.981,0.985,0.945,0.053,3910
+dragonflies,land,high_070,{'high': 0.7},0.971,0.978,0.938,0.06,3910
+dragonflies,land,high_090,{'high': 0.9},0.961,0.978,0.983,0.015,3910
+grasshoppers,land,l_min_low,{'l_min_factor': 0.6},0.956,0.988,0.974,0.025,2936
+grasshoppers,land,l_min_high,{'l_min_factor': 2.0},0.962,0.989,0.991,0.008,675
+grasshoppers,land,min_t_20,{'min_t': 20},0.977,0.997,0.985,0.015,1798
+grasshoppers,land,ref_compl_070,{'ref_compl': 0.7},0.999,0.999,0.981,0.018,1920
+grasshoppers,land,ref_compl_090,{'ref_compl': 0.9},0.997,0.997,0.981,0.018,1464
+grasshoppers,land,k_20,"{'k': 20, 'k_min': 10}",0.995,0.996,0.98,0.019,1798
+grasshoppers,land,d_max_200,{'d_max_km': 200},0.995,0.996,0.979,0.019,1798
+grasshoppers,land,d_max_500,{'d_max_km': 500},0.996,0.997,0.983,0.016,1798
+grasshoppers,land,p_bench_070,{'p_bench': 0.7},0.987,0.989,0.971,0.028,1798
+grasshoppers,land,high_070,{'high': 0.7},0.981,0.985,0.966,0.033,1798
+grasshoppers,land,high_090,{'high': 0.9},0.977,0.987,0.994,0.005,1798
+bees,land,l_min_low,{'l_min_factor': 0.6},0.956,0.993,0.99,0.007,1524
+bees,land,l_min_high,{'l_min_factor': 2.0},0.959,0.995,0.997,0.002,383
+bees,land,min_t_20,{'min_t': 20},0.979,0.999,0.995,0.004,1008
+bees,land,ref_compl_070,{'ref_compl': 0.7},0.997,0.998,0.994,0.005,1452
+bees,land,ref_compl_090,{'ref_compl': 0.9},0.993,0.997,0.992,0.005,541
+bees,land,k_20,"{'k': 20, 'k_min': 10}",0.996,0.998,0.992,0.005,1008
+bees,land,d_max_200,{'d_max_km': 200},0.995,0.997,0.991,0.005,1008
+bees,land,d_max_500,{'d_max_km': 500},0.996,0.998,0.995,0.004,1008
+bees,land,p_bench_070,{'p_bench': 0.7},0.99,0.996,0.989,0.009,1008
+bees,land,high_070,{'high': 0.7},0.985,0.994,0.988,0.01,1008
+bees,land,high_090,{'high': 0.9},0.987,0.996,0.998,0.001,1008
+beetles,land,l_min_low,{'l_min_factor': 0.6},0.948,0.978,0.965,0.001,746
+beetles,land,l_min_high,{'l_min_factor': 2.0},0.963,0.985,0.991,0.0,444
+beetles,land,min_t_20,{'min_t': 20},0.974,0.99,0.987,0.001,615
+beetles,land,ref_compl_070,{'ref_compl': 0.7},0.987,0.988,0.989,0.001,951
+beetles,land,ref_compl_090,{'ref_compl': 0.9},0.995,0.996,0.973,0.001,433
+beetles,land,k_20,"{'k': 20, 'k_min': 10}",0.996,0.996,0.973,0.001,615
+beetles,land,d_max_200,{'d_max_km': 200},0.995,0.995,0.972,0.001,615
+beetles,land,d_max_500,{'d_max_km': 500},0.994,0.995,0.982,0.001,615
+beetles,land,p_bench_070,{'p_bench': 0.7},0.994,0.998,0.975,0.003,615
+beetles,land,high_070,{'high': 0.7},0.992,0.998,0.975,0.003,615
+beetles,land,high_090,{'high': 0.9},0.996,0.999,0.978,0.0,615
+spiders,land,l_min_low,{'l_min_factor': 0.6},0.973,0.994,0.992,0.001,421
+spiders,land,l_min_high,{'l_min_factor': 2.0},0.983,0.996,0.997,0.0,161
+spiders,land,min_t_20,{'min_t': 20},0.987,0.998,0.998,0.0,278
+spiders,land,ref_compl_070,{'ref_compl': 0.7},0.998,0.998,0.997,0.001,447
+spiders,land,ref_compl_090,{'ref_compl': 0.9},0.993,0.993,0.989,0.0,135
+spiders,land,k_20,"{'k': 20, 'k_min': 10}",0.996,0.996,0.992,0.001,278
+spiders,land,d_max_200,{'d_max_km': 200},0.997,0.997,0.993,0.0,278
+spiders,land,d_max_500,{'d_max_km': 500},0.997,0.997,0.998,0.001,278
+spiders,land,p_bench_070,{'p_bench': 0.7},0.998,0.999,0.994,0.001,278
+spiders,land,high_070,{'high': 0.7},0.995,0.999,0.994,0.002,278
+spiders,land,high_090,{'high': 0.9},0.997,1.0,0.996,0.0,278
+molluscs,land,l_min_low,{'l_min_factor': 0.6},0.964,0.995,0.991,0.006,1188
+molluscs,land,l_min_high,{'l_min_factor': 2.0},0.978,0.996,0.997,0.003,414
+molluscs,land,min_t_20,{'min_t': 20},0.985,0.998,0.996,0.004,735
+molluscs,land,ref_compl_070,{'ref_compl': 0.7},0.999,0.999,0.994,0.004,933
+molluscs,land,ref_compl_090,{'ref_compl': 0.9},0.997,0.998,0.993,0.004,473
+molluscs,land,k_20,"{'k': 20, 'k_min': 10}",0.998,0.998,0.992,0.004,735
+molluscs,land,d_max_200,{'d_max_km': 200},0.997,0.997,0.992,0.004,735
+molluscs,land,d_max_500,{'d_max_km': 500},0.998,0.998,0.995,0.004,735
+molluscs,land,p_bench_070,{'p_bench': 0.7},0.995,0.997,0.991,0.007,735
+molluscs,land,high_070,{'high': 0.7},0.99,0.996,0.99,0.008,735
+molluscs,land,high_090,{'high': 0.9},0.991,0.997,0.997,0.001,735
+marine_fish,marine,l_min_low,{'l_min_factor': 0.6},0.914,0.953,0.926,0.031,239
+marine_fish,marine,l_min_high,{'l_min_factor': 2.0},0.9,0.944,0.941,0.019,143
+marine_fish,marine,min_t_20,{'min_t': 20},0.97,0.983,0.939,0.027,206
+marine_fish,marine,ref_compl_070,{'ref_compl': 0.7},0.955,0.96,0.954,0.03,308
+marine_fish,marine,ref_compl_090,{'ref_compl': 0.9},0.937,0.947,0.874,0.017,87
+marine_fish,marine,k_20,"{'k': 20, 'k_min': 10}",0.948,0.957,0.88,0.023,206
+marine_fish,marine,d_max_200,{'d_max_km': 200},0.954,0.961,0.888,0.024,206
+marine_fish,marine,d_max_500,{'d_max_km': 500},0.951,0.958,0.958,0.029,206
+marine_fish,marine,p_bench_070,{'p_bench': 0.7},0.974,0.986,0.908,0.041,206
+marine_fish,marine,high_070,{'high': 0.7},0.955,0.969,0.891,0.058,206
+marine_fish,marine,high_090,{'high': 0.9},0.949,0.979,0.943,0.006,206
+marine_mammals,marine,l_min_low,{'l_min_factor': 0.6},1.0,1.0,0.965,0.013,79
+marine_mammals,marine,l_min_high,{'l_min_factor': 2.0},0.947,0.965,0.999,0.0,0
+marine_mammals,marine,min_t_20,{'min_t': 20},0.984,0.99,0.975,0.012,79
+marine_mammals,marine,ref_compl_070,{'ref_compl': 0.7},0.999,1.0,0.966,0.014,84
+marine_mammals,marine,ref_compl_090,{'ref_compl': 0.9},0.995,0.995,0.961,0.015,66
+marine_mammals,marine,k_20,"{'k': 20, 'k_min': 10}",0.991,0.992,0.958,0.015,79
+marine_mammals,marine,d_max_200,{'d_max_km': 200},0.99,0.992,0.958,0.014,79
+marine_mammals,marine,d_max_500,{'d_max_km': 500},0.986,0.991,0.97,0.02,79
+marine_mammals,marine,p_bench_070,{'p_bench': 0.7},0.993,0.993,0.958,0.02,79
+marine_mammals,marine,high_070,{'high': 0.7},0.993,0.993,0.958,0.02,79
+marine_mammals,marine,high_090,{'high': 0.9},0.991,0.993,0.972,0.006,79
+marine_invertebrates,marine,l_min_low,{'l_min_factor': 0.6},0.948,0.971,0.902,0.022,220
+marine_invertebrates,marine,l_min_high,{'l_min_factor': 2.0},0.933,0.959,0.942,0.02,188
+marine_invertebrates,marine,min_t_20,{'min_t': 20},0.972,0.982,0.935,0.021,205
+marine_invertebrates,marine,ref_compl_070,{'ref_compl': 0.7},0.977,0.982,0.926,0.026,335
+marine_invertebrates,marine,ref_compl_090,{'ref_compl': 0.9},0.925,0.934,0.856,0.012,70
+marine_invertebrates,marine,k_20,"{'k': 20, 'k_min': 10}",0.951,0.957,0.875,0.018,205
+marine_invertebrates,marine,d_max_200,{'d_max_km': 200},0.96,0.965,0.887,0.018,205
+marine_invertebrates,marine,d_max_500,{'d_max_km': 500},0.969,0.972,0.939,0.018,205
+marine_invertebrates,marine,p_bench_070,{'p_bench': 0.7},0.972,0.981,0.898,0.039,205
+marine_invertebrates,marine,high_070,{'high': 0.7},0.951,0.977,0.894,0.043,205
+marine_invertebrates,marine,high_090,{'high': 0.9},0.944,0.98,0.936,0.001,205
+seabirds,marine,l_min_low,{'l_min_factor': 0.6},0.946,0.976,0.815,0.181,731
+seabirds,marine,l_min_high,{'l_min_factor': 2.0},0.903,0.955,0.839,0.15,544
+seabirds,marine,min_t_20,{'min_t': 20},0.983,0.998,0.825,0.17,675
+seabirds,marine,ref_compl_070,{'ref_compl': 0.7},0.993,0.995,0.822,0.174,728
+seabirds,marine,ref_compl_090,{'ref_compl': 0.9},0.989,0.991,0.825,0.168,555
+seabirds,marine,k_20,"{'k': 20, 'k_min': 10}",0.972,0.979,0.811,0.167,675
+seabirds,marine,d_max_200,{'d_max_km': 200},0.97,0.975,0.811,0.171,675
+seabirds,marine,d_max_500,{'d_max_km': 500},0.978,0.982,0.828,0.17,675
+seabirds,marine,p_bench_070,{'p_bench': 0.7},0.966,0.971,0.795,0.199,675
+seabirds,marine,high_070,{'high': 0.7},0.948,0.957,0.78,0.214,675
+seabirds,marine,high_090,{'high': 0.9},0.905,0.927,0.896,0.098,675
+seaweeds_seagrasses,marine,l_min_low,{'l_min_factor': 0.6},0.954,0.978,0.935,0.029,206
+seaweeds_seagrasses,marine,l_min_high,{'l_min_factor': 2.0},0.948,0.975,0.953,0.024,161
+seaweeds_seagrasses,marine,min_t_20,{'min_t': 20},0.972,0.989,0.955,0.025,181
+seaweeds_seagrasses,marine,ref_compl_070,{'ref_compl': 0.7},0.985,0.988,0.951,0.028,240
+seaweeds_seagrasses,marine,ref_compl_090,{'ref_compl': 0.9},0.956,0.964,0.91,0.019,98
+seaweeds_seagrasses,marine,k_20,"{'k': 20, 'k_min': 10}",0.96,0.967,0.914,0.023,181
+seaweeds_seagrasses,marine,d_max_200,{'d_max_km': 200},0.969,0.973,0.919,0.024,181
+seaweeds_seagrasses,marine,d_max_500,{'d_max_km': 500},0.972,0.974,0.965,0.024,181
+seaweeds_seagrasses,marine,p_bench_070,{'p_bench': 0.7},0.978,0.986,0.93,0.039,181
+seaweeds_seagrasses,marine,high_070,{'high': 0.7},0.966,0.98,0.924,0.045,181
+seaweeds_seagrasses,marine,high_090,{'high': 0.9},0.956,0.98,0.963,0.005,181

@@ -1,0 +1,10 @@
+﻿group,country,metric,n_cells,spearman_rho,p,partial_rho_given_records
+butterflies,All,bench_found,2716,0.91,0.0,0.223
+butterflies,All,completeness,447,0.012,0.8046451255294229,-0.093
+butterflies,All,n_records,2716,0.907,0.0,
+butterflies,NL,bench_found,395,0.289,5.02969028150445e-09,0.151
+butterflies,NL,completeness,388,-0.093,0.06595074343208478,-0.116
+butterflies,NL,n_records,395,0.314,1.6729212248274038e-10,
+butterflies,PL,bench_found,2321,0.868,0.0,0.223
+butterflies,PL,completeness,59,0.178,0.17844706599049304,-0.036
+butterflies,PL,n_records,2321,0.864,0.0,

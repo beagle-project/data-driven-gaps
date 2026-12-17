@@ -1,0 +1,18 @@
+# Run artifacts
+# (data/, env/ and gis/ have their own .gitignore: the folders are kept, their contents are not)
+
+# Console output of a run
+console_log.txt
+
+# DuckDB spill folder (DUCKDB_TEMP in code/config.py)
+duckdb_tmp/
+
+# Unfinished downloads
+*.part
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor backups
+*~

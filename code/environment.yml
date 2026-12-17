@@ -1,0 +1,19 @@
+# Conda environment for the gap pilot:  conda env create -f environment.yml
+# OpenBLAS instead of MKL: MKL 2026.1 in the 'geoparquet' environment crashes in SVD/PCA.
+name: beagle_gap
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - libblas=*=*openblas
+  - numpy
+  - scipy
+  - pandas
+  - pyarrow
+  - duckdb
+  - geopandas
+  - pyogrio
+  - gdal
+  - scikit-learn
+  - matplotlib
+  - requests
