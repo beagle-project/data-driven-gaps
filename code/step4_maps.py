@@ -8,6 +8,7 @@ Output:
   maps/{km}km_{group}_{code}.png          maps per group (see README.md)
   maps/{km}km_{realm}_G1_environmental_strata.png
   figures/*.png                           summary figures
+  milestone-report/figures/*.png          case studies of the report (REPORT_CASES)
 """
 
 from concurrent.futures import ProcessPoolExecutor
@@ -24,6 +25,7 @@ from matplotlib.colors import BoundaryNorm, ListedColormap, LogNorm
 from matplotlib.patches import Patch
 
 from config import *
+from gap_lib import classify_benchmark
 
 
 CLASS_COLORS = {
@@ -36,7 +38,31 @@ CLASS_COLORS = {
     "Well surveyed": "#2a8a4a",
 }
 
+# Classification L (benchmark species only)
+L_COLORS = {
+    "No records": "#dcdcdc",
+    "Not assessable": "#b9b4d6",
+    "Low": "#c8352b",
+    "Medium": "#f08a4b",
+    "High": "#2a8a4a",
+}
+
 REALM_LABEL = {"land": "land and freshwater", "marine": "sea"}
+
+
+def l_labels():
+
+    """Legend text for the classes L, with the thresholds in L_BREAKS."""
+
+    low, high = L_BREAKS
+
+    return {
+        "No records": "No records",
+        "Not assessable": "Not assessable (no reference cells nearby)",
+        "Low": f"Low: < {low:.0%} of benchmark species found",
+        "Medium": f"Medium: {low:.0%} to < {high:.0%}",
+        "High": f"High: \u2265 {high:.0%}",
+    }
 
 plt.rcParams.update({"font.size": 9, "axes.titlesize": 11, "figure.dpi": 150})
 
@@ -120,9 +146,9 @@ def load_countries(extent):
     return c.cx[x0 - pad:x1 + pad, y0 - pad:y1 + pad]
 
 
-def new_map(grid, countries, size=(7, 6.5)):
+def base_map(ax, grid, countries):
 
-    fig, ax = plt.subplots(figsize=size)
+    """Countries, and all analysis cells in grey, on an existing axes."""
 
     countries.plot(ax=ax, color="#f4f4f4", edgecolor="none", zorder=0)
     ax.imshow(grid.mask(), origin="lower", extent=grid.extent, cmap=ListedColormap(["#dcdcdc"]),
@@ -132,6 +158,12 @@ def new_map(grid, countries, size=(7, 6.5)):
     ax.set_xlim(x0 - 20000, x1 + 20000)
     ax.set_ylim(y0 - 20000, y1 + 20000)
     ax.set_axis_off()
+
+
+def new_map(grid, countries, size=(7, 6.5)):
+
+    fig, ax = plt.subplots(figsize=size)
+    base_map(ax, grid, countries)
 
     return fig, ax
 
@@ -171,26 +203,28 @@ def map_continuous(g, grid, col, title, subtitle, path, countries, cmap="viridis
     save(fig, path)
 
 
-def draw_classes(ax, g, grid, col):
+def draw_classes(ax, g, grid, col, colors=CLASS_COLORS):
 
-    codes = pd.Categorical(g[col], categories=list(CLASS_COLORS)).codes.astype(float)
+    codes = pd.Categorical(g[col], categories=list(colors)).codes.astype(float)
     codes[codes < 0] = np.nan
 
     ax.imshow(grid.image(g, codes), origin="lower", extent=grid.extent,
-              cmap=ListedColormap(list(CLASS_COLORS.values())),
-              norm=BoundaryNorm(np.arange(-0.5, len(CLASS_COLORS)), len(CLASS_COLORS)),
+              cmap=ListedColormap(list(colors.values())),
+              norm=BoundaryNorm(np.arange(-0.5, len(colors)), len(colors)),
               interpolation="nearest", zorder=2)
 
 
-def map_classes(g, grid, col, title, subtitle, path, countries):
+def map_classes(g, grid, col, title, subtitle, path, countries, colors=CLASS_COLORS,
+                labels=None):
 
     fig, ax = new_map(grid, countries)
-    draw_classes(ax, g, grid, col)
+    draw_classes(ax, g, grid, col, colors)
     finish(ax, countries, title, subtitle)
 
     counts = g[col].value_counts()
-    ax.legend(handles=[Patch(color=c, label=f"{k} ({counts.get(k, 0)})")
-                       for k, c in CLASS_COLORS.items()],
+    labels = labels or {}
+    ax.legend(handles=[Patch(color=c, label=f"{labels.get(k, k)} ({counts.get(k, 0)})")
+                       for k, c in colors.items()],
               loc="lower left", bbox_to_anchor=(1.01, 0), fontsize=7, frameon=False)
 
     save(fig, path)
@@ -213,13 +247,25 @@ def maps_for_group(g, grid, group, km, countries):
 
     map_continuous(g, grid, "n_records",
                    f"{lab}: number of records ({km} km)",
-                   f"All records after filtering, {per}",
+                   f"Data volume: all records after filtering, {per}",
                    f("A1_records"), countries, log=True, label="Records (log scale)")
 
     map_classes(g, grid, "class",
                 f"{lab}: overall classification ({km} km)",
                 f"Combination of completeness (B) and benchmark species found (C), {per}",
                 f("K_classes"), countries)
+
+    low, high = L_BREAKS
+    map_classes(g, grid, "class_l",
+                f"{lab}: classification on benchmark species (L, {km} km)",
+                f"Share of benchmark species found (C) only; low < {low}, high >= {high}, {per}",
+                f("L_classes"), countries, colors=L_COLORS, labels=l_labels())
+
+    # Classification L by country (the third panel of the milestone report)
+    if km == MAIN_KM[realm]:
+        fig, ax = plt.subplots(figsize=(7, 8))
+        report_panel_ranking(fig, ax, g, lab, km)
+        save(fig, f("L_classes_by_country"))
 
     map_continuous(g, grid, "completeness",
                    f"{lab}: completeness (B, {km} km)",
@@ -569,6 +615,145 @@ def fig_strata():
 
 
 # ============================================================
+# MILESTONE REPORT
+# ============================================================
+
+def report_panel_volume(fig, ax, g, grid, countries, lab, km):
+
+    v = g["n_records"].astype(float).where(g["n_records"] > 0)
+    norm = LogNorm(vmin=1, vmax=max(2, v.max()))
+
+    base_map(ax, grid, countries)
+    ax.imshow(grid.image(g, v), origin="lower", extent=grid.extent, cmap="viridis",
+              norm=norm, interpolation="nearest", zorder=2)
+    finish(ax, countries, f"{lab}: data volume ({km} km)",
+           f"Number of records per cell, {PERIOD_MAIN[0]}-{PERIOD_MAIN[1]} (grey: no records)")
+
+    cb = fig.colorbar(plt.cm.ScalarMappable(cmap="viridis", norm=norm), ax=ax,
+                      shrink=0.7, pad=0.01)
+    cb.set_label("Records (log scale)")
+
+
+def report_panel_classes(fig, ax, g, grid, countries, lab, km):
+
+    """Map of classification L (estimated recording effort, from C)."""
+
+    base_map(ax, grid, countries)
+    draw_classes(ax, g, grid, "class_l", L_COLORS)
+    finish(ax, countries, f"{lab}: estimated recording effort, classes L ({km} km)",
+           "From the share of benchmark species found (C)")
+
+    labels = l_labels()
+    counts = g["class_l"].value_counts()
+    ax.legend(handles=[Patch(color=c, label=f"{labels[k]} ({counts.get(k, 0):,} cells)")
+                       for k, c in reversed(L_COLORS.items())],
+              loc="upper left", bbox_to_anchor=(0, 0), ncol=2, fontsize=7, frameon=False)
+
+
+def report_panel_ranking(fig, ax, g, lab, km):
+
+    """Share of cells per class L in each country, ranked by High, then Medium, then Low."""
+
+    t = pd.crosstab(g["country"], g["class_l"]).reindex(columns=L_CLASSES, fill_value=0)
+    n = t.sum(axis=1)
+    t = t[n >= REPORT_MIN_CELLS]
+    n = n[t.index]
+
+    share = t.div(n, axis=0)
+    share = share.sort_values(["High", "Medium", "Low", "Not assessable"], ascending=False)
+
+    labels = l_labels()
+    y = np.arange(len(share))
+    left = np.zeros(len(share))
+
+    for k in ["High", "Medium", "Low", "Not assessable", "No records"]:
+        ax.barh(y, share[k], left=left, height=0.8, color=L_COLORS[k], label=labels[k])
+        left += share[k].values
+
+    ax.set_yticks(y)
+    ax.set_yticklabels([f"{cname(cc)} ({n[cc]})" for cc in share.index],
+                       fontsize=7 if len(share) <= 30 else 6)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.set_ylim(len(share) - 0.5, -0.5)
+    ax.set_xlabel("Share of the country's cells")
+    ax.spines[["top", "right"]].set_visible(False)
+
+    ax.set_title(f"{lab}: classification L by country ({km} km)\n", loc="left",
+                 fontweight="bold")
+    ax.text(0, 1.0, f"Countries with at least {REPORT_MIN_CELLS} cells (number of cells); "
+            "ranked by share High, then Medium", transform=ax.transAxes, fontsize=8,
+            color="#444444", va="bottom")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.06), ncol=2, fontsize=7,
+              frameon=False)
+
+
+def report_figures():
+
+    """
+    The case studies of the milestone report (REPORT_CASES): data volume,
+    share of benchmark species found and classification L by country. Saved
+    as single panels and as one page with a column per case.
+    """
+
+    cases = []
+
+    for group, km, wp in REPORT_CASES:
+        realm = GROUP_DEFS[group]["realm"]
+        gpkg = GIS / f"gap_{realm}_{km}km.gpkg"
+        if group not in GROUPS or not gpkg.exists():
+            print(f"  report: {group} ({km} km) not in this run, skipped")
+            continue
+        g = gpd.read_file(gpkg, layer=group, ignore_geometry=True)
+        if "class_l" not in g.columns:
+            g["class_l"] = classify_benchmark(g)
+        cells = gpd.read_file(GIS / f"cells_{realm}_{km}km.gpkg", ignore_geometry=True)
+        grid = Grid(cells, km)
+        cases.append((group, km, wp, g, grid, load_countries(grid.extent)))
+
+    if not cases:
+        return
+
+    out = REPORT / "figures"
+    out.mkdir(parents=True, exist_ok=True)
+
+    def panels(group, km, wp, g, grid, countries):
+        lab = glab(group)
+        return [
+            ("1_data_volume", lambda fig, ax: report_panel_volume(fig, ax, g, grid, countries,
+                                                                  lab, km)),
+            ("2_L_classes", lambda fig, ax: report_panel_classes(fig, ax, g, grid,
+                                                                 countries, lab, km)),
+            ("3_L_classes_by_country", lambda fig, ax: report_panel_ranking(fig, ax, g,
+                                                                             lab, km)),
+        ]
+
+    # Single panels
+    for case in cases:
+        group, km = case[0], case[1]
+        for name, draw in panels(*case):
+            fig, ax = plt.subplots(figsize=(7, 6.5) if name != "3_L_classes_by_country"
+                                   else (7, 8))
+            draw(fig, ax)
+            save(fig, out / f"{group}_{km}km_{name}.png")
+
+    # One page: a column per case
+    fig = plt.figure(figsize=(7 * len(cases), 20))
+    gs = fig.add_gridspec(3, len(cases), height_ratios=[1, 1, 1.3], hspace=0.2, wspace=0.45,
+                          top=0.95, bottom=0.05, left=0.12, right=0.97)
+    for j, case in enumerate(cases):
+        for i, (name, draw) in enumerate(panels(*case)):
+            ax = fig.add_subplot(gs[i, j])
+            draw(fig, ax)
+            if i == 0:
+                fig.text(ax.get_position().x0, 0.985, f"{glab(case[0])}: {case[2]}",
+                         fontsize=14, fontweight="bold", va="top")
+    save(fig, out / "case_studies.png")
+
+    print(f"Report figures: {out}")
+
+
+# ============================================================
 # MAIN
 # ============================================================
 
@@ -587,6 +772,8 @@ def map_job(realm, km, group):
     grid, countries = _LAYERS[realm, km]
 
     g = gpd.read_file(GIS / f"gap_{realm}_{km}km.gpkg", layer=group, ignore_geometry=True)
+    if "class_l" not in g.columns:
+        g["class_l"] = classify_benchmark(g)
     maps_for_group(g, grid, group, km, countries)
 
     # The strata are the same for all groups; drawn once, with the last group
@@ -621,6 +808,9 @@ def main():
     fig_atlas()
     fig_robustness()
     fig_strata()
+
+    # Milestone report
+    report_figures()
 
     print(f"Figures done: {MAPS}, {FIGS}")
 

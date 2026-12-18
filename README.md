@@ -153,10 +153,10 @@ GBIF stores single records, not visits, and has no observer field. The analysis 
 - **Event:** all records from the same **dataset**, on the same **date**, in the same **1 km square** (`EVENT_GRAIN_M` in `config.py`). This stands in for "one recorder, one place, one day". Records without a full date, or dated 1 January or 31 December (common placeholders for an unknown date), belong to no event.
 - **List:** an event in which at least the group's minimum number of species were recorded (*Min. species per list* in the table in section 2, `l_min` in `config.py`). Events are shared by all groups, but list length is counted per group. For example, an event with 30 bird species and 1 butterfly is a bird list (30 ≥ 5), but not a butterfly list (1 < 3).
 
-All records count towards raw effort (analysis A). Only lists count as sampling units for completeness (B) and for choosing reference cells (C), so that incidental records do not make a cell look more thoroughly surveyed than it is. How list lengths are distributed per group and country is in `tables/step0_list_length.csv`.
+All records count towards the data volume (analysis A). Only lists count as sampling units for completeness (B) and for choosing reference cells (C), so that incidental records do not make a cell look more thoroughly surveyed than it is. How list lengths are distributed per group and country is in `tables/step0_list_length.csv`.
 
 ### Analyses
-- **A – Raw effort:** records, species, lists, datasets and years per cell.
+- **A – Data volume:** records, species, lists, datasets and years per cell. These measure how much data a cell has, not how much recording effort went into it: C is the estimate of recording effort.
 - **B – Completeness:** each list in a cell is treated as a sampling unit.
   - Chao2 estimates the total species richness from the number of species seen on exactly 1 or 2 lists.
   - Completeness = observed species / Chao2.
@@ -180,6 +180,18 @@ All records count towards raw effort (analysis A). Only lists count as sampling 
   | Saturated lists, species missing | B high, C low (narrow recording or too few lists) |
   | Partially surveyed | B low, C high |
   | Poorly surveyed | B and C both low |
+
+- **Classification L** uses C alone. It needs no lists, so cells with only incidental records still get a class, and each cell falls into exactly one class (the rules are checked in this order; thresholds in `L_BREAKS` in `config.py`):
+
+  | Class | Rule |
+  |---|---|
+  | No records | no records in the cell |
+  | Not assessable | records, but no benchmark species (too few reference cells nearby) |
+  | High | C ≥ 0.8 |
+  | Medium | 0.4 ≤ C < 0.8 |
+  | Low | C < 0.4 |
+
+  Cells without records are "No records" even when they have benchmark species. On the C maps they score 0.
 
 - **D – Atlas anchor:** the share of the common species in older atlas surveys that has been recorded again in recent data. This is an independent test of C. It is only available for butterflies (PL, NL and DK; the Danish atlas did not survive the filters).
 - **E – Simulation:** in 60 reference cells per group, data are removed artificially (2–50 % of events kept), or only the 5 most frequent species are kept. This tests whether B and C detect the degradation.
@@ -216,12 +228,14 @@ All records count towards raw effort (analysis A). Only lists count as sampling 
 | D1_atlas_species_refound | Share of common atlas species re-found (butterflies only) |
 | F1_classes_by_period | Classification per period |
 | F2_n_periods_well_surveyed | Number of periods in which the cell is well surveyed |
-| K_classes | Overall classification |
+| K_classes | Overall classification (B and C) |
+| L_classes | Classification L (C only) |
+| L_classes_by_country | Share of each country's cells per class L, countries ranked (main resolution only) |
 | R1_robust_gaps | Share of the 12 parameter settings in which the cell is a gap |
 
 - **Map resolution:**
   - The full set of maps is made at the main resolution: 10 km on land and 50 km at sea.
-  - At the other resolution, only A1, B1, C1 and K are made.
+  - At the other resolution, only A1, B1, C1, K and L_classes are made.
 - **Environmental strata** are the same for all groups, so there is one map per realm: `10km_land_G1_environmental_strata.png` and `50km_marine_G1_environmental_strata.png`.
 - **Circular edges on the C maps.** Groups with few reference cells, such as amphibians and bats, show circular edges on C1/C2. These come from the 300 km search radius. Cells more than 300 km from at least 5 reference cells cannot be assessed. Inside the radius, cells with few candidates share the same neighbours, which gives arcs in the number of benchmark species.
 
@@ -236,6 +250,8 @@ All records count towards raw effort (analysis A). Only lists count as sampling 
 | `fig3_atlas_vs_benchmark_butterflies` | The atlas anchor |
 | `fig4_sensitivity` | The sensitivity analysis (heatmap) |
 | `fig5_environmental_strata_land`, `fig5_environmental_strata_marine` | Representativeness per environmental stratum |
+
+**Milestone report** (`milestone-report/`): the report text (`README.md`) and its figures for the case studies in `REPORT_CASES` (`config.py`): per case `{group}_{km}km_1_data_volume`, `_2_L_classes` and `_3_L_classes_by_country`, and `case_studies.png` with all cases side by side.
 
 ---
 
@@ -258,6 +274,7 @@ All records count towards raw effort (analysis A). Only lists count as sampling 
 ├── runs/                        not in the repository: runs for the pilot and test regions
 ├── maps/                        maps
 ├── figures/                     figures
+├── milestone-report/            milestone report and its figures (section 4)
 └── tables/                      tables (CSV)
 ```
 
@@ -266,12 +283,13 @@ All records count towards raw effort (analysis A). Only lists count as sampling 
 | Column | Meaning |
 |---|---|
 | `cell_code`, `country`, `basin` | cell, country and sea basin (marine only) |
-| `n_records`, `n_species`, `n_datasets`, `n_years`, `n_events` | raw effort (A), 2000–2026 |
+| `n_records`, `n_species`, `n_datasets`, `n_years`, `n_events` | data volume (A), 2000–2026 |
 | `n_list_events`, `s_lists`, `q1`, `q2`, `chao2`, `completeness`, `coverage` | lists and completeness (B) |
 | `is_ref` | reference cell |
 | `n_bench`, `n_bench_found`, `bench_found` | benchmark species and share found (C) |
 | `n_ref_within_dmax`, `n_neighbours`, `neighbour_foreign_share`, `neighbour_env_dist`, `neighbour_geo_dist_km` | diagnostics for the neighbourhood |
-| `class` | overall classification |
+| `class` | overall classification (K) |
+| `class_l` | classification L (C only) |
 | `*_2000_2009`, `*_2010_2019`, `*_2020_2026`, `n_periods_well` | periods (F) |
 | `atlas_*` | atlas anchor (D, butterflies only) |
 | `gap_robust_share` | share of parameter settings in which the cell is a gap |
@@ -285,6 +303,7 @@ The period, atlas, robustness and stratum columns only exist at the main resolut
 |---|---|
 | `summary_by_country.csv` | key figures per group, cell size and country |
 | `classes_by_country.csv` | number of cells per class, for the main run and each sensitivity variant (`run`) |
+| `L_classes_by_country.csv` | number of cells per class L (main run) |
 | `robustness.csv` | agreement between each sensitivity variant and the main analysis |
 | `D_atlas_correlations.csv` | Spearman and partial correlations between the metrics and the atlas anchor |
 | `E_simulation.csv`, `E_simulation_summary.csv` | simulation results |

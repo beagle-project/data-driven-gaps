@@ -2,11 +2,11 @@
 Step 2: Gap analyses per cell and group.
 
 For each realm (land/marine), cell size (10 and 50 km) and group:
-  A  raw effort
+  A  data volume
   B  completeness on lists
   C  share of benchmark species found (environmental neighbourhood among
      reference cells; at sea within the same sea basin)
-  classification
+  classification K (B and C) and L (C only)
 
 Only at the realm's main cell size (MAIN_KM):
   D  comparison with atlas surveys (groups in ATLAS_DATASETS)
@@ -39,10 +39,10 @@ from gap_lib import *
 # HELPER FUNCTIONS
 # ============================================================
 
-def class_table(res, group, km, name="main"):
+def class_table(res, group, km, name="main", col="class", classes=CLASSES):
 
-    t = pd.crosstab(res["country"], res["class"], dropna=False)
-    t = t.reindex(columns=CLASSES, fill_value=0)
+    t = pd.crosstab(res["country"], res[col], dropna=False)
+    t = t.reindex(columns=classes, fill_value=0)
     t.loc["All"] = t.sum()
 
     t = t.reset_index()
@@ -157,6 +157,7 @@ def analyse_group(group, km, cells, scores, tables):
     save_bench(bench, data, group, km)
 
     tables["classes"].append(class_table(res, group, km))
+    tables["classes_l"].append(class_table(res, group, km, col="class_l", classes=L_CLASSES))
 
     if main:
 
@@ -214,7 +215,7 @@ def group_job(group, km, cells, scores):
 
     """One group at one cell size, run in a worker process."""
 
-    tables = {"classes": [], "robust": [], "summary": [], "atlas": []}
+    tables = {"classes": [], "classes_l": [], "robust": [], "summary": [], "atlas": []}
     res = analyse_group(group, km, cells, scores, tables)
 
     return res, tables
@@ -228,7 +229,8 @@ def main():
 
     TABLES.mkdir(parents=True, exist_ok=True)
 
-    tables = {"classes": [], "robust": [], "summary": [], "atlas": [], "strata_env": []}
+    tables = {"classes": [], "classes_l": [], "robust": [], "summary": [], "atlas": [],
+              "strata_env": []}
 
     # Cells, environment and jobs per realm and cell size
     setups, jobs = {}, []
@@ -310,6 +312,8 @@ def main():
 
     pd.concat(tables["classes"]).to_csv(TABLES / "classes_by_country.csv", index=False,
                                         encoding="utf-8-sig")
+    pd.concat(tables["classes_l"]).to_csv(TABLES / "L_classes_by_country.csv", index=False,
+                                          encoding="utf-8-sig")
     pd.DataFrame(tables["robust"]).to_csv(TABLES / "robustness.csv", index=False,
                                           encoding="utf-8-sig")
     pd.DataFrame(tables["summary"]).to_csv(TABLES / "summary_by_country.csv", index=False,

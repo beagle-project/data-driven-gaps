@@ -76,6 +76,7 @@ GIS = OUT / "gis"
 TABLES = OUT / "tables"
 MAPS = OUT / "maps"
 FIGS = OUT / "figures"
+REPORT = OUT / "milestone-report"
 
 
 # ============================================================
@@ -471,6 +472,31 @@ GAP_CLASSES = [
     "No data", "Incidental records only", "Poorly surveyed",
     "Partially surveyed", "Saturated lists, species missing",
 ]
+
+# Classification L uses only the share of benchmark species found (C), so it
+# needs no lists and has no "incidental records" class. Checked in this order:
+#   No records      no records in the cell
+#   Not assessable  records, but no benchmark species (too few reference cells nearby)
+#   High            C >= L_BREAKS[1]
+#   Medium          L_BREAKS[0] <= C < L_BREAKS[1]
+#   Low             C < L_BREAKS[0]
+L_CLASSES = ["No records", "Not assessable", "Low", "Medium", "High"]
+L_BREAKS = (0.4, 0.8)
+
+
+# ============================================================
+# MILESTONE REPORT (step 4)
+# ============================================================
+
+# Case studies, drawn side by side in milestone-report/figures/:
+# (group, cell size in km, work package it informs)
+REPORT_CASES = [
+    ("moths", 10, "WP1 (sensors)"),
+    ("marine_mammals", 50, "WP3 (citizen science)"),
+]
+
+# Countries with fewer cells are left out of the country ranking
+REPORT_MIN_CELLS = 5
 
 
 # ============================================================

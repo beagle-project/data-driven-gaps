@@ -7,7 +7,7 @@ aggregates (per cell, or cell x species pairs) are pulled into Python. This
 keeps memory manageable for large groups such as birds across Europe.
 
 Analyses:
-  A  Data.effort()          raw effort (records, events, datasets, years)
+  A  Data.volume()          data volume (records, events, datasets, years)
   B  Data.completeness()    Chao2 completeness and sample coverage on lists
   C  find_neighbours() + benchmark()
                             expected common species from environmentally
@@ -15,7 +15,8 @@ Analyses:
   D  atlas_anchor()         share of atlas species found in recent data
   F  periods()              B and C per time period
   G  strata()               environmental strata for representativeness
-     classify()             overall classification of the cells
+     classify()             overall classification K (B and C)
+     classify_benchmark()   classification L (C only)
 """
 
 import duckdb
@@ -169,11 +170,11 @@ class Data:
             shape=(len(self.cells), len(self.species)),
         )
 
-    # --- A: raw effort --------------------------------------------------
+    # --- A: data volume --------------------------------------------------
 
-    def effort(self, period):
+    def volume(self, period):
 
-        key = ("effort", period)
+        key = ("volume", period)
 
         if key not in self._cache:
             self._cache[key] = self._frame(f"""
@@ -442,6 +443,31 @@ def classify(res, min_t, high):
     )
 
 
+def classify_benchmark(res):
+
+    """
+    Classification L: the share of benchmark species found (C) alone. It needs
+    no lists, so every cell with records and benchmark species gets a class.
+    The conditions are checked in order, so the classes do not overlap.
+    """
+
+    b = res["bench_found"]
+    low, high = L_BREAKS
+
+    conditions = [
+        res["n_records"].fillna(0) == 0,
+        b.isna(),
+        b >= high,
+        b >= low,
+    ]
+
+    labels = ["No records", "Not assessable", "High", "Medium"]
+
+    return pd.Categorical(
+        np.select(conditions, labels, default="Low"), categories=L_CLASSES
+    )
+
+
 # ============================================================
 # MAIN ANALYSIS (A + B + C + CLASS) FOR ONE GROUP
 # ============================================================
@@ -453,7 +479,7 @@ def run(data, cells, scores, checklist, group, override=None, period=PERIOD_MAIN
     cols = ["country", "cx", "cy"] + (["basin"] if "basin" in cells else [])
 
     res = cells.set_index("cell_code")[cols].copy()
-    res = res.join(data.effort(period)) \
+    res = res.join(data.volume(period)) \
         .join(data.completeness(period, p["l_min"], p["min_t"]))
 
     count_cols = ["n_records", "n_species", "n_datasets", "n_years", "n_events",
@@ -481,6 +507,7 @@ def run(data, cells, scores, checklist, group, override=None, period=PERIOD_MAIN
     res = res.join(diag)
 
     res["class"] = classify(res, p["min_t"], p["high"])
+    res["class_l"] = classify_benchmark(res)
 
     return res, bench
 
@@ -500,7 +527,7 @@ def periods(data, res, bench, group, override=None):
     for name, period in PERIODS.items():
 
         tmp = pd.DataFrame(index=res.index)
-        tmp = tmp.join(data.effort(period)[["n_records"]]) \
+        tmp = tmp.join(data.volume(period)[["n_records"]]) \
             .join(data.completeness(period, p["l_min"], p["min_t"])[
                 ["n_list_events", "completeness"]])
 
