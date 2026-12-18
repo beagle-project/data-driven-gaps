@@ -51,7 +51,7 @@ Maps of C itself (`maps/{km}km_{group}_C1_benchmark_found.png`) are not shown he
 
 ## Results
 
-**Figure 1.** Moths at 10 km (left) and marine mammals at 50 km (right), 2000–2026. Top: data volume. Middle: estimated recording effort as a classification, derived from the share of benchmark species found (C). Bottom: classification or recording effort by country.
+**Figure 1.** Moths at 10 km (left) and marine mammals at 50 km (right), 2000–2026. Top: data volume. Middle: estimated recording effort as a classification, derived from the share of benchmark species found (C). Bottom: classification of recording effort of cells by country.
 
 | Moths (WP1, sensors) | Marine mammals (WP3, citizen science) |
 |---|---|
