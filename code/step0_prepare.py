@@ -4,7 +4,7 @@ Step 0: Analysis cells and records.
   * Land cells (10 and 50 km, EEA grid, EPSG:3035) for the region's countries
   * Marine cells in the region's EEZs (Marine Regions), with sea basin (IHO)
   * Extracts the selected taxonomic groups from the GBIF country files,
-    filters them, defines sampling events (dataset x date x 1 km) and list
+    filters them, defines events (dataset x date x 1 km) and list
     length (number of species of the group in the event). Countries are
     processed in parallel, each in its own process (STEP0_WORKERS).
 

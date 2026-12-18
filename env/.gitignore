@@ -1,5 +1,4 @@
-# Keep this folder in the repository, but not its contents:
-# they are rebuilt by the pipeline (see README.md).
-*
-!.gitignore
-!README.md
+# The environmental variables (env_*.parquet) are in the repository.
+# Left out: the downloaded raw data (several GB) and gdalwarp scratch files.
+raw/
+tmp/

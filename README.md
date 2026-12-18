@@ -4,7 +4,7 @@
 
 This analysis maps *how well* different parts of Europe have been surveyed. It covers 20 groups on land and in freshwater and 5 groups at sea. It identifies where the GBIF data are good enough to be trusted and where the gaps are.
 
-**What is in this repository:** the code, the tables, figures and maps of the full run, and the run log. The working data in `data/`, `env/` and `gis/` are not included; each of those folders has a README that says what goes in it. The analysis (steps 1–4) is meant to be re-run from the output of a preparation step (step 0) that is not distributed yet (section 7).
+**What is in this repository:** the code, the tables, figures and maps of the full run, the environmental variables per cell (`env/`, without the downloaded raw data), and the run log. The working data in `data/` and `gis/` are not included. Each of these folders has a README that says what goes in it. The analysis (steps 2–4) is meant to be re-run from the output of a preparation step (step 0) that is not distributed yet (section 7).
 
 ---
 
@@ -143,8 +143,17 @@ Source: `tables/summary_by_country.csv` (country = "All"). Species counts come f
   - **Marine cells** have at least 10 % of their area in one of the countries' EEZs (Marine Regions).
   - **Sea basins:** each marine cell gets a basin based on the IHO sea areas. The basins are the North-East Atlantic (incl. the North Sea, Kattegat and Skagerrak, as in the MSFD), the Baltic Sea, the Mediterranean Sea (incl. the Sea of Marmara) and the Black Sea.
   - **Main resolution:** 10 km on land and 50 km at sea, because marine data are sparse.
-- **Sampling event:** dataset × date × 1 km square, used as a stand-in for "one visit" because GBIF has no observer field. Events without a full date, or dated 1 January or 31 December (common placeholders), are not counted.
-- **List:** an event with at least the group's minimum number of species (table in section 2). Shorter events are mostly incidental records. They count towards raw effort but not towards completeness.
+
+#### Events and lists
+
+Completeness (analysis B) and the reference cells (analysis C) need *sampling units*: repeated visits to a cell, each with the set of species recorded on that visit. Incidence-based estimators such as Chao2 (Chao 1987; Chao et al. 2014) count how many species were seen on only one or two of those units. Biological recording schemes have a natural unit for this: the *list* or *checklist*, meaning everything one recorder noted at one place on one day. The number of species on it (the *list length*) is widely used as a measure of how thoroughly a visit was recorded. Short lists are mostly casual records of single notable species; long lists come from systematic recording (Szabo et al. 2010; van Strien et al. 2013; Isaac & Pocock 2015).
+
+GBIF stores single records, not visits, and has no observer field. The analysis therefore rebuilds visits in two steps:
+
+- **Event:** all records from the same **dataset**, on the same **date**, in the same **1 km square** (`EVENT_GRAIN_M` in `config.py`). This stands in for "one recorder, one place, one day". Records without a full date, or dated 1 January or 31 December (common placeholders for an unknown date), belong to no event.
+- **List:** an event in which at least the group's minimum number of species were recorded (*Min. species per list* in the table in section 2, `l_min` in `config.py`). Events are shared by all groups, but list length is counted per group. For example, an event with 30 bird species and 1 butterfly is a bird list (30 ≥ 5), but not a butterfly list (1 < 3).
+
+All records count towards raw effort (analysis A). Only lists count as sampling units for completeness (B) and for choosing reference cells (C), so that incidental records do not make a cell look more thoroughly surveyed than it is. How list lengths are distributed per group and country is in `tables/step0_list_length.csv`.
 
 ### Analyses
 - **A – Raw effort:** records, species, lists, datasets and years per cell.
@@ -152,7 +161,7 @@ Source: `tables/summary_by_country.csv` (country = "All"). Species counts come f
   - Chao2 estimates the total species richness from the number of species seen on exactly 1 or 2 lists.
   - Completeness = observed species / Chao2.
   - It is only calculated for cells with at least 10 lists. Sample coverage (Chao et al. 2014) is calculated as well.
-  - B measures whether recording is saturated, not whether it is broad. Repeatedly recording the same few species gives a high B.
+  - **What B can and cannot show.** Chao2 only estimates the species that the recorders in a cell were *able or willing* to record, because it extrapolates from the lists themselves. Suppose every list in a cell has the same 15 common species, from a monitoring transect, a recorder who only notes common species, or a scheme that targets a few species. Then almost no species are seen on just one or two lists, Chao2 is close to 15, and B is close to 1. B is high even if the cell holds 40 species, because the other 25 never appear on any list. So a high B means the *kind* of recording done in the cell has levelled off (no new species with more lists). It does not mean the cell's fauna or flora has been recorded. Analysis C checks this by comparing the cell with well-surveyed neighbours.
 - **C – Benchmark species found:**
   1. **Reference cells** are cells with at least 30 lists and completeness ≥ 0.8.
   2. For each cell, the method takes the 10 environmentally most similar reference cells within 300 km. Similarity is distance in a PCA of the environmental variables. At sea, the reference cells must be in the same basin. If fewer than 5 reference cells are available, the cell cannot be assessed.
@@ -239,9 +248,9 @@ Source: `tables/summary_by_country.csv` (country = "All"). Species counts come f
 ├── data/                        not in the repository (see data/README.md)
 │   ├── occ/grp={group}/           filtered records per group and country (parquet, 15 GB)
 │   └── bench_*.parquet            benchmark species per cell
-├── env/                         not in the repository (see env/README.md)
-│   ├── env_{realm}_{km}km.parquet environmental variables per cell
-│   └── raw/                       downloaded raw environmental data
+├── env/                         see env/README.md
+│   ├── env_{realm}_{km}km.parquet environmental variables per cell (in the repository)
+│   └── raw/                       not in the repository: downloaded raw environmental data
 ├── gis/                         not in the repository (see gis/README.md)
 │   ├── cells_{realm}_{km}km.gpkg  analysis cells
 │   └── gap_{realm}_{km}km.gpkg    results, one layer per group
@@ -283,7 +292,7 @@ The period, atlas, robustness and stratum columns only exist at the main resolut
 | `env_pca_loadings_{realm}_{km}km.csv` | PCA loadings of the environmental variables |
 | `step0_*.csv`, `species_list.csv` | filters, records per group and country file, list lengths, species lists |
 
-**Raw environmental data** (WorldClim, EarthEnv, Bio-ORACLE and Marine Regions) are downloaded on first use to `env/raw/` (or the folder in `GAP_ENV_RAW`) and shared by all runs.
+**Raw environmental data** (WorldClim, EarthEnv, Bio-ORACLE and Marine Regions) go in `env/raw/` (or the folder in `GAP_ENV_RAW`) and are shared by all runs. They are only needed to re-run steps 0 or 1. Most are downloaded on first use, but the EarthEnv land cover has to be downloaded by hand (`env/README.md`).
 
 ---
 
@@ -299,7 +308,7 @@ The period, atlas, robustness and stratum columns only exist at the main resolut
 - **Marine cells overlap with land.** Coastal marine cells are on the same grid as the land cells. The habitat flags are therefore what keeps land and marine species apart, and for seaweeds the separation is only taxonomic.
 - **"High" = 0.8 for every group.** For fungi, spiders, beetles, insects and moths, even the reference cells rarely reach this level. The share of well-surveyed cells is therefore not directly comparable between groups.
 - **Broad groups are heterogeneous.** "Insects" and "Other invertebrates" cover taxa recorded with very different methods, and the results are driven by the most recorded orders. Use the narrower groups (dragonflies, bees, beetles etc.) where possible.
-- **Observer identity is missing, and coordinates are often only precise to 1–5 km.** Sampling events are therefore an approximation of real visits.
+- **Observer identity is missing, and coordinates are often only precise to 1–5 km.** Events are therefore an approximation of real visits.
 - **Licences.** Check the licence terms of WorldClim, EarthEnv, Bio-ORACLE, Marine Regions and the GBIF datasets before publication, and cite GBIF with a download DOI.
 
 **Suggested next steps**
@@ -335,22 +344,24 @@ The pipeline has two parts:
 
 Steps 0 and 4 also read the Natural Earth countries in `reference/`, which are in the repository.
 
-> **The step 0 output is not distributed yet.** Until it is, steps 1–4 can only be re-run by someone who already has `data/occ/` and `gis/cells_*.gpkg`. The tables, figures and maps of the full run are in this repository.
+**Step 1 is optional too.** It only builds the environmental variables per cell (`env/env_{realm}_{km}km.parquet`, about 15 MB in all) from several GB of public rasters. These files are in the repository, so steps 2–4 can be run without the raw data. Re-run step 1 only to rebuild the variables from the sources; see `env/README.md` for what it downloads. The EarthEnv land-cover server now blocks scripted downloads, so those nine files have to be downloaded by hand in a browser.
 
-### Running steps 1–4
+> **The step 0 output is not distributed yet.** Until it is, steps 2–4 can only be re-run by someone who already has `data/occ/` and `gis/cells_*.gpkg`. The tables, figures and maps of the full run are in this repository.
+
+### Running steps 2–4
 
 With the step 0 output in `data/occ/` and `gis/`, run from the repository folder:
 
 ```
-python -u code/run_gap.py --steps 1 2 3 4
+python -u code/run_gap.py --steps 2 3 4
 ```
 
-This rewrites `env/`, `data/bench_*`, `gis/gap_*`, `tables/`, `maps/`, `figures/` and `run_log.json` in the repository folder. `git status` then shows which results changed.
+This rewrites `data/bench_*`, `gis/gap_*`, `tables/`, `maps/`, `figures/` and `run_log.json` in the repository folder. `git status` then shows which results changed. Add `1` to `--steps` to rebuild `env/` from the raw data as well.
 
 Other options:
 
 ```
-python -u code/run_gap.py --groups birds amphibians --steps 1 2 3 4   # selected groups
+python -u code/run_gap.py --groups birds amphibians --steps 2 3 4     # selected groups
 python -u code/run_gap.py                                             # all steps, incl. step 0 (needs the GBIF inputs)
 python -u code/run_gap.py --region test                               # DK, EE, MT and CY into runs/gap_test (quick code check; needs the GBIF inputs)
 ```
@@ -364,14 +375,14 @@ python -u code/run_gap.py --region test                               # DK, EE, 
   |---|---|---|
   | `GAP_OCC_DIR` | the original author's GBIF folder | step 0 |
   | `GAP_TRAITS` | the original author's traits file | step 0 |
-  | `GAP_ENV_RAW` | `env/raw/` in the repository | steps 0 and 1 (downloaded rasters and Marine Regions layers, several GB; downloaded on first use) |
+  | `GAP_ENV_RAW` | `env/raw/` in the repository | steps 0 and 1 (raw rasters and Marine Regions layers, several GB; see `env/README.md`) |
 
 - **Same groups:** steps 1–4 must be run with the same groups as step 0.
 - **Cell files:** step 0 reuses the files in `gis/` if they exist. Delete them if the countries or cell parameters change. Building them from scratch takes about 45 minutes.
 
 | Step | Script | Content | Time (this run) |
 |---|---|---|---|
-| 0 | `step0_prepare.py` | Cells, extraction, filters, sampling events | 15 min |
+| 0 | `step0_prepare.py` | Cells, extraction, filters, events | 15 min |
 | 1 | `step1_environment.py` | Environmental variables per cell | 1 min |
 | 2 | `step2_analyses.py` | Analyses A, B, C, D, F, G, classification and sensitivity | 42 min |
 | 3 | `step3_simulation.py` | Analysis E | 7 min |
@@ -391,6 +402,9 @@ python -u code/run_gap.py --region test                               # DK, EE, 
 - Chao, A. et al. (2014). Rarefaction and extrapolation with Hill numbers: a framework for sampling and estimation in species diversity studies. *Ecological Monographs* 84: 45–67.
 - Fick, S.E. & Hijmans, R.J. (2017). WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. *International Journal of Climatology* 37: 4302–4315.
 - Flanders Marine Institute (2023). Maritime Boundaries Geodatabase (EEZ) and IHO Sea Areas. marineregions.org.
+- Isaac, N.J.B. & Pocock, M.J.O. (2015). Bias and information in biological records. *Biological Journal of the Linnean Society* 115: 522–531.
+- Szabo, J.K., Vesk, P.A., Baxter, P.W.J. & Possingham, H.P. (2010). Regional avian species declines estimated from volunteer-collected long-term data using List Length Analysis. *Ecological Applications* 20: 2157–2169.
 - Tuanmu, M.-N. & Jetz, W. (2014). A global 1-km consensus land-cover product for biodiversity and ecosystem modelling. *Global Ecology and Biogeography* 23: 1031–1045.
+- van Strien, A.J., van Swaay, C.A.M. & Termaat, T. (2013). Opportunistic citizen science data of animal species produce reliable estimates of distribution trends if analysed with occupancy models. *Journal of Applied Ecology* 50: 1450–1458.
 
 The references are given to the best of our knowledge. Check the details before citing.

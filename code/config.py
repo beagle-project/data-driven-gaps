@@ -177,7 +177,7 @@ SEADUCK_GENERA = ["Melanitta", "Somateria", "Polysticta", "Clangula", "Histrioni
 #            "order", family, genus)
 #   habitat  optional S\"L condition on the trait flags is_marine,
 #            is_freshwater, marine_only (applied after the trait join)
-#   l_min    min. number of species in a sampling event before it counts as a list
+#   l_min    min. number of species in an event before it counts as a list
 #   label    name used in maps, figures and tables
 #   params   optional overrides of DEFAULTS (e.g. a group-specific "high")
 #
@@ -307,7 +307,7 @@ EXCLUDE_BASIS = ["FOSSIL_SPECIMEN", "LIVING_SPECIMEN", "MATERIAL_CITATION"]
 # Max. coordinate uncertainty (m). Missing uncertainty is accepted.
 MAX_UNCERTAINTY_M = 5000
 
-# Sampling event = dataset x date x 1 km square (there is no observer column)
+# Event = dataset x date x 1 km square (there is no observer column)
 EVENT_GRAIN_M = 1000
 
 # Dates often used as placeholders for "sometime during the year"

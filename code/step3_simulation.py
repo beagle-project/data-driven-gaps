@@ -5,7 +5,7 @@ In a sample of well-surveyed reference cells (at the realm's main cell
 size), the data are artificially degraded, and we test whether completeness
 (B) and the share of benchmark species found (C) pick this up:
 
-  * thinning: only a fraction of sampling events (and
+  * thinning: only a fraction of events (and
     incidental records) is kept
   * narrow recording: only the SIM_NARROW_N_SPECIES most
     frequent species are kept
